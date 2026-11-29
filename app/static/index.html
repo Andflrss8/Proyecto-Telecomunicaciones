@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TELECOM-LAB // Enlace Ultrasónico FSK + ARQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TELECOM-LAB // ENLACE ULTRASÓNICO FSK-ARQ</div>
+    <div class="leds">
+      <div class="led-item"><span id="led-tx" class="led"></span> TX</div>
+      <div class="led-item"><span id="led-sync" class="led on-teal"></span> SYNC</div>
+      <div class="led-item"><span id="led-err" class="led"></span> ERR</div>
+      <div class="led-item"><span id="led-role" class="led on-amber"></span> <span id="role-label">ROL: EMISOR</span></div>
+    </div>
+    <div class="role-banner">
+      <button id="btn-swap-role" class="teal" title="Intercambiar entre Emisor y Receptor para Half-Duplex">⇄ Cambiar Rol (Emisor/Receptor)</button>
+      <button id="btn-mobile-mic" onclick="toggleMobileBridge()">Conectar Mic/Bocina Móvil</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- PANEL DE CONTROL -->
+    <aside class="sidebar">
+      <div class="box">
+        <div class="box-title">Mensaje y Ejecución</div>
+        <div class="field">
+          <label>Texto a transmitir (UTF-8)</label>
+          <textarea id="msg-input" rows="2">Hola Telecomunicaciones 2026 🚀</textarea>
+        </div>
+        <div class="grid-2" style="margin-bottom:6px;">
+          <div class="field">
+            <label>Backend de audio</label>
+            <select id="backend-select">
+              <option value="simulado">Canal Simulado</option>
+              <option value="sounddevice">PC (sounddevice)</option>
+              <option value="movil">Puente Móvil (WS)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Archivo .txt</label>
+            <input type="file" id="file-input" accept=".txt" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <button id="btn-start" class="primary">▶ Iniciar TX</button>
+          <button id="btn-repeat">↻ Repetir último</button>
+          <button id="btn-reset" class="danger">■ Reiniciar</button>
+          <button id="btn-calibrate" class="teal">〰 Calibrar Banda</button>
+        </div>
+        <div id="alert-box" class="alert-err" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Capa de Enlace y Sentido</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Sentido</label>
+            <select id="cfg-direction" class="cfg-input">
+              <option value="half_duplex">Half-Duplex (HDX)</option>
+              <option value="simplex">Simplex (SPX)</option>
+              <option value="full_duplex">Full-Duplex (FDX)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Modo</label>
+            <select id="cfg-mode" class="cfg-input">
+              <option value="serie">Serie (1 tono)</option>
+              <option value="paralelo">Paralelo (8 tonos)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Sincronización</label>
+            <select id="cfg-sync" class="cfg-input">
+              <option value="sincrona">Síncrona</option>
+              <option value="asincrona">Asíncrona (Start/Stop)</option>
+              <option value="isocrona">Isócrona</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Detección</label>
+            <select id="cfg-det" class="cfg-input">
+              <option value="crc16">CRC-16</option>
+              <option value="crc8">CRC-8</option>
+              <option value="crc32">CRC-32</option>
+              <option value="vrc_par">VRC (Par)</option>
+              <option value="vrc_impar">VRC (Impar)</option>
+              <option value="lrc">LRC</option>
+              <option value="ninguna">Ninguna</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Corrección</label>
+            <select id="cfg-corr" class="cfg-input">
+              <option value="stop_and_wait">ARQ Stop-and-Wait</option>
+              <option value="go_back_n">ARQ Go-Back-N</option>
+              <option value="selective_repeat">ARQ Rechazo Selectivo</option>
+              <option value="hamming74">Hamming (7,4)</option>
+              <option value="hamming84">Hamming (8,4) SECDED</option>
+              <option value="hamming74_arq">Hamming (7,4) + ARQ</option>
+              <option value="hamming84_arq">Hamming (8,4) + ARQ</option>
+              <option value="ninguna">Ninguna</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ventana ARQ (W)</label>
+            <input id="cfg-window" type="number" min="1" max="15" value="4" class="cfg-input" />
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Señal Física (FSK)</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Banda</label>
+            <select id="cfg-audible" class="cfg-input">
+              <option value="false">Ultrasónica (&gt;18 kHz)</option>
+              <option value="true">Audible respaldo (1-4 kHz)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Baudios (bps)</label>
+            <input id="cfg-baud" type="number" step="10" value="50" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>Frec 0 (Hz)</label>
+            <input id="cfg-f0" type="number" step="100" value="18500" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>Frec 1 (Hz)</label>
+            <input id="cfg-f1" type="number" step="100" value="19500" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>Amplitud (0-1)</label>
+            <input id="cfg-amp" type="number" step="0.1" min="0.1" max="1.0" value="0.6" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>Tam. Trama (bytes)</label>
+            <input id="cfg-plen" type="number" min="1" max="255" value="16" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>Timeout (s)</label>
+            <input id="cfg-timeout" type="number" step="0.5" value="2.5" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>Máx. Reintentos</label>
+            <input id="cfg-retries" type="number" min="0" max="20" value="4" class="cfg-input" />
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Perturbaciones del Canal</div>
+        <div class="field">
+          <label><input type="checkbox" id="p-enabled" class="cfg-input" /> Activar perturbaciones</label>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label><input type="checkbox" id="p-gauss" class="cfg-input" /> Ruido SNR (dB)</label>
+            <input id="p-snr" type="number" step="1" value="20" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>Atenuación (dB)</label>
+            <input id="p-att" type="number" step="1" min="0" value="0" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>Recorte (0.1-1.0)</label>
+            <input id="p-clip" type="number" step="0.1" min="0.1" max="1.0" value="1.0" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>Pérdida trama (0-1)</label>
+            <input id="p-loss" type="number" step="0.05" min="0" max="1" value="0" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>BER artificial (0-1)</label>
+            <input id="p-ber" type="number" step="0.01" min="0" max="1" value="0" class="cfg-input" />
+          </div>
+          <div class="field">
+            <label>Desfase reloj (ppm)</label>
+            <input id="p-drift" type="number" step="50" value="0" class="cfg-input" />
+          </div>
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="p-echo" class="cfg-input" /> Eco / reflexión multicamino</label>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Escenarios Rápidos</div>
+        <div class="scenario-grid">
+          <button onclick="applyScenario('ideal')">Canal Ideal</button>
+          <button onclick="applyScenario('ruidoso')">Canal Ruidoso</button>
+          <button onclick="applyScenario('muy_malo')">Canal Muy Malo</button>
+          <button onclick="applyScenario('romper_crc')">Romper CRC</button>
+          <button onclick="applyScenario('perder_ack')">Perder ACK</button>
+          <button onclick="applyScenario('trama_duplicada')">Trama Duplicada</button>
+          <button onclick="applyScenario('fuera_de_orden')">Fuera de Orden</button>
+          <button onclick="applyScenario('cortar_mitad')">Cortar a la Mitad</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- VISUALIZACIÓN Y RESULTADOS -->
+    <main class="main">
+      <!-- RECEPCIÓN Y MÉTRICAS -->
+      <div class="box">
+        <div class="box-title">
+          <span>Estado y Mensaje Recibido</span>
+          <div>
+            <button onclick="loadBerSweep()">📊 Curva BER vs SNR</button>
+            <button onclick="window.location='/api/export/csv'">⬇ CSV</button>
+            <button onclick="window.location='/api/export/png'">⬇ PNG</button>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="metric-card">
+            <div class="metric-label">Mensaje Recibido (<span id="rx-state">LISTENING</span>)</div>
+            <div id="rx-text" style="color:var(--teal); font-size:14px; font-weight:700;">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Estados FSM (Emisor / Receptor)</div>
+            <div id="fsm-states" style="color:var(--amber); font-size:13px;">IDLE / LISTENING</div>
+          </div>
+        </div>
+        <div class="metrics-grid" id="metrics-grid">
+          <div class="metric-card"><div class="metric-label">BER</div><div class="metric-val" id="m-ber">0.000</div></div>
+          <div class="metric-card"><div class="metric-label">FER</div><div class="metric-val" id="m-fer">0.000</div></div>
+          <div class="metric-card"><div class="metric-label">Retransmisiones</div><div class="metric-val" id="m-retx">0</div></div>
+          <div class="metric-card"><div class="metric-label">Throughput Ef./Teo.</div><div class="metric-val" id="m-bps">0 / 0</div></div>
+          <div class="metric-card"><div class="metric-label">Eficiencia</div><div class="metric-val" id="m-eff">0%</div></div>
+          <div class="metric-card"><div class="metric-label">Latencia</div><div class="metric-val" id="m-lat">0 ms</div></div>
+          <div class="metric-card"><div class="metric-label">SNR Estimada</div><div class="metric-val" id="m-snr">— dB</div></div>
+          <div class="metric-card"><div class="metric-label">Atenuación</div><div class="metric-val" id="m-att">0 dB</div></div>
+        </div>
+      </div>
+
+      <!-- GRÁFICAS EN VIVO -->
+      <div class="charts-grid">
+        <div class="box">
+          <div class="box-title">Forma de Onda (TX Ámbar vs RX Teal)</div>
+          <canvas id="cv-wave" width="560" height="180"></canvas>
+        </div>
+        <div class="box">
+          <div class="box-title">Espectro FFT (Frecuencias Datos y ACK)</div>
+          <canvas id="cv-fft" width="560" height="180"></canvas>
+        </div>
+        <div class="box">
+          <div class="box-title">Diagrama de Secuencia ARQ y Ventana Deslizante</div>
+          <canvas id="cv-arq" width="560" height="180"></canvas>
+        </div>
+        <div class="box">
+          <div class="box-title">Comparativa BER vs SNR / Calibración</div>
+          <canvas id="cv-ber" width="560" height="180"></canvas>
+        </div>
+      </div>
+
+      <!-- BITS Y EXPLICACIÓN PASO A PASO -->
+      <div class="charts-grid">
+        <div class="box">
+          <div class="box-title">Diagrama de Bits (TX vs RX — Rojo = Error)</div>
+          <div id="bits-strip" class="bits-strip"></div>
+        </div>
+        <div class="box">
+          <div class="box-title">Inspector Paso a Paso (VRC / LRC / CRC / Hamming)</div>
+          <div id="step-inspector" class="log-box" style="height:90px;"></div>
+        </div>
+      </div>
+
+      <!-- TABLA DE TRAMAS Y LOG -->
+      <div class="box">
+        <div class="box-title">Tabla de Tramas</div>
+        <div style="max-height:180px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Seq</th><th>Tipo</th><th>Payload</th>
+                <th>Check Calc</th><th>Check RX</th><th>Hamming</th><th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="frames-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Registro en Vivo del Protocolo</div>
+        <div id="protocol-log" class="log-box"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+2026-11-28 17:23:55,399 [ERROR] Error inesperado actualizando configuración
+Traceback (most recent call last):
+  File "C:\Users\bravo\repositorios\Proyecto-Telecomunicaciones\app\server.py", line 118, in update_config
+    new_cfg.validate()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bravo\repositorios\Proyecto-Telecomunicaciones\config.py", line 243, in validate
+    if p.attenuation_db < 0:
+       ^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'attenuation_db'
