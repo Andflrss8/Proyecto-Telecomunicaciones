@@ -355,6 +355,8 @@ def create_app(simulated_only: bool = True) -> FastAPI:
                                         "type": "rx_message",
                                         "text": res.received_text,
                                         "success": res.success,
+                                        "metrics": res.metrics,
+                                        "frame_bytes": len(txt.encode("utf-8")) + 4,
                                     }
                                 )
         except WebSocketDisconnect:
