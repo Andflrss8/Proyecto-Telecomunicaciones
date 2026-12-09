@@ -1,669 +1,124 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TELECOM-LAB MÓVIL // Walkie-Talkie FSK</title>
-  <link rel="manifest" href="/static/manifest.json" />
-  <meta name="theme-color" content="#7C83FD" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="apple-touch-icon" href="/static/icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #F5F7FB;
-      --card: #FFFFFF;
-      --soft: #EEF1F8;
-      --border: #E2E6F2;
-      --text: #2B2D42;
-      --muted: #6C7280;
-      --lavender: #7C83FD;
-      --lavender-bg: #EEF0FF;
-      --mint: #38B2AC;
-      --mint-bg: #E6FAF8;
-      --peach: #FF8C7A;
-      --peach-bg: #FFF0ED;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 12px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      font-size: 14px;
-      line-height: 1.45;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(43, 45, 66, 0.04);
-    }
-    .title {
-      color: var(--text);
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.01em;
-    }
-    .role-badge {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--lavender-bg);
-      color: var(--lavender);
-    }
-    .role-badge.rx {
-      background: var(--mint-bg);
-      color: var(--mint);
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(43, 45, 66, 0.04);
-    }
-    .card-title {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    select, textarea, button {
-      width: 100%;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-      background: var(--soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-    }
-    select:focus, textarea:focus {
-      border-color: var(--lavender);
-      background: var(--card);
-    }
-    button {
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.08s ease, opacity 0.15s ease;
-    }
-    button:active { transform: scale(0.98); }
-    button.primary {
-      background: var(--lavender);
-      color: #FFFFFF;
-    }
-    button.mint {
-      background: var(--mint-bg);
-      color: var(--mint);
-      border: 1px solid #BCEAE5;
-    }
-    button.peach {
-      background: var(--peach-bg);
-      color: #D9534F;
-      border: 1px solid #FAD2CC;
-    }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .m-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(43, 45, 66, 0.03);
-    }
-    .m-lbl { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .m-val { font-size: 13px; color: var(--lavender); font-weight: 700; margin-top: 3px; }
-    canvas {
-      width: 100%;
-      height: 115px;
-      background: #FAFBFD;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: block;
-      margin-bottom: 10px;
-    }
-    .rx-box {
-      background: var(--mint-bg);
-      border: 1px solid #BCEAE5;
-      border-radius: 12px;
-      padding: 14px;
-      min-height: 54px;
-      font-size: 16px;
-      font-weight: 700;
-      color: #1F6F6B;
-      margin-bottom: 6px;
-      word-break: break-word;
-    }
-    .status-pill {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--soft);
-      color: var(--muted);
-    }
-    .log {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      height: 85px;
-      overflow-y: auto;
-      font-size: 12px;
-      white-space: pre-wrap;
-      color: var(--muted);
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AstraComms · Chat por sonido</title>
+  <meta name="theme-color" content="#241b16">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/chat.css">
+  <script src="/static/acoustic.js" defer></script>
+  <script src="/static/acoustic-link.js" defer></script>
+  <script src="/static/chat.js" defer></script>
 </head>
 <body>
-  <div class="header">
-    <div class="title">Telecom-Lab FSK</div>
-    <div id="role-badge" class="role-badge">EMISOR</div>
-  </div>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="AstraComms, inicio">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width=".8"/>
+          <path d="m18 1 4.5 12.5L35 18l-12.5 4.5L18 35l-4.5-12.5L1 18l12.5-4.5Z" stroke="currentColor" stroke-width="1.1"/>
+          <path d="m18 11 4 7-4 7-4-7Z" fill="currentColor"/>
+          <path d="m7 7 3 3m16 16 3 3M7 29l3-3M26 10l3-3" stroke="currentColor" stroke-width=".8"/>
+        </svg>
+        <span>AstraComms</span>
+      </a>
+      <details class="settings">
+        <summary>Ajustes <span aria-hidden="true">⌄</span></summary>
+        <div class="settings-panel">
+          <h2>El mismo canal en ambos celulares</h2>
+          <label for="band-select">Banda de sonido</label>
+          <select id="band-select">
+            <option value="ultra">Ultrasónica · 18.5 / 19.5 kHz</option>
+            <option value="high">Ultrasónica · 19.5 / 20.5 kHz</option>
+            <option value="audible">Audible · prueba de compatibilidad</option>
+          </select>
+          <label for="baud-select">Velocidad</label>
+          <select id="baud-select">
+            <option value="240">240 baudios · baja a 120 si falla</option>
+            <option value="120">120 baudios · más tolerante</option>
+          </select>
+          <label for="level-select">Nivel de emisión</label>
+          <select id="level-select">
+            <option value="0.1">Bajo · 10%</option>
+            <option value="0.22">Medio · 22%</option>
+            <option value="0.3">Alto · 30%</option>
+          </select>
+          <div class="calibration-actions">
+            <button id="btn-prepare" type="button">Preparar receptor</button>
+            <button id="btn-calibrate" type="button">Probar canal</button>
+          </div>
+          <p id="calibration-status" role="status">En un equipo pulsa «Preparar receptor» y en el otro «Probar canal». La prueba comprueba varias veces cada canal que responde.</p>
+          <p id="audio-info">Activa la escucha en ambos equipos para confirmar la recepción. Mantén la app visible.</p>
+          <p>Es una difusión cercana sin cifrado: cualquier equipo que escuche este canal puede recibirla. La banda ultrasónica puede ser perceptible para algunas personas.</p>
+          <a href="/lab">Abrir laboratorio de Telecomunicaciones ↗</a>
+        </div>
+      </details>
+    </header>
 
-  <!-- CONTROL HALF-DUPLEX -->
-  <div class="card">
-    <button id="btn-swap" class="mint">⇄ Cambiar a Receptor (Half-Duplex)</button>
-    <div class="grid-2">
-      <div>
-        <label>Banda de Frecuencia</label>
-        <select id="band-select">
-          <option value="audible">Audible (1.8 / 2.6 kHz)</option>
-          <option value="ultra">Ultrasónica (18.5 / 19.5 kHz)</option>
-        </select>
+    <main>
+      <div class="eye-stage" aria-hidden="true">
+        <div class="arcane-eye" id="arcane-eye">
+          <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="eye-light">
+                <stop stop-color="#c08cf5" stop-opacity=".16"/>
+                <stop offset="1" stop-color="#a55cdd" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="iris-surface" cx="36%" cy="28%" r="80%">
+                <stop stop-color="#a47ac2"/>
+                <stop offset=".65" stop-color="#795096"/>
+                <stop offset="1" stop-color="#4b305f"/>
+              </radialGradient>
+              <clipPath id="eye-mask"><path d="M66 120Q200 8 334 120Q200 232 66 120Z"/></clipPath>
+            </defs>
+            <ellipse class="eye-halo" cx="200" cy="120" rx="175" ry="110" fill="url(#eye-light)"/>
+            <g class="eye-open">
+              <g clip-path="url(#eye-mask)">
+                <g class="eye-gaze">
+                  <circle cx="200" cy="120" r="34" fill="url(#iris-surface)" stroke="#ae80ce" stroke-width="1"/>
+                  <path class="eye-pupil" d="M200 91Q214 120 200 149Q186 120 200 91Z" fill="#e3baff"/>
+                </g>
+                <path d="M66 120Q200 232 334 120" stroke="#241b16" stroke-opacity=".6" stroke-width="11"/>
+                <path class="eye-specular" d="M190 108Q196 104 202 107" stroke="#eedbff" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <path d="M66 120Q200 8 334 120" stroke="#be91e2" stroke-width="1.8"/>
+              <path d="M66 120Q200 232 334 120" stroke="#be91e2" stroke-opacity=".7" stroke-width="1.8"/>
+            </g>
+            <g class="eye-closed" stroke="#be91e2" stroke-width="1.8" stroke-linecap="round">
+              <path d="M66 120Q200 188 334 120"/>
+            </g>
+          </svg>
+        </div>
       </div>
-      <div>
-        <label>Velocidad (Baudios)</label>
-        <select id="baud-select">
-          <option value="25" selected>25 bps (Estable)</option>
-          <option value="40">40 bps (Rápido)</option>
-        </select>
+      <section class="conversation" aria-label="Chat por sonido">
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Mensajes">
+          <div class="empty-state" id="empty-state">
+            <h3>No dejes que nadie más escuche</h3>
+            <p>Activa la escucha en ambos dispositivos<br>y envía tu primer mensaje.</p>
+          </div>
+        </div>
+
+        <div id="notice" class="notice" role="status" hidden></div>
+        <form id="message-form" class="composer">
+          <label class="sr-only" for="tx-text">Tu mensaje</label>
+          <textarea id="tx-text" rows="1" placeholder="Escribe un mensaje…" aria-describedby="byte-count send-hint" maxlength="128"></textarea>
+          <button id="btn-send" type="submit">Enviar <span aria-hidden="true">↑</span></button>
+          <span class="composer-hint" id="send-hint" hidden></span>
+        </form>
+      </section>
+      <div class="channel-controls">
+        <div class="listen-control">
+          <button id="btn-listen" class="listen-switch" type="button" role="switch" aria-checked="false" aria-label="Escucha" aria-describedby="listen-status"><span></span></button>
+          <div><span class="control-label">Escucha</span><span id="listen-status" class="sr-only" role="status">Desactivada</span></div>
+        </div>
+        <div class="channel-meta">
+          <span class="byte-count" id="byte-count" role="status" hidden></span>
+          <span class="channel-tag" id="channel-tag">Ultrasónico</span>
+        </div>
       </div>
-    </div>
+    </main>
   </div>
-
-  <!-- MODO EMISOR -->
-  <div id="tx-panel" class="card">
-    <div class="card-title"><span>Emisor (Modulador FSK + CRC-16)</span></div>
-    <textarea id="tx-text" rows="2" placeholder="Escribe el mensaje a enviar...">Hola Telecomunicaciones!</textarea>
-    <button id="btn-send" class="primary">Transmitir Mensaje</button>
-  </div>
-
-  <!-- MODO RECEPTOR -->
-  <div id="rx-panel" class="card" style="display:none;">
-    <div class="card-title">
-      <span>Receptor (Filtro Pasa-Banda + Goertzel)</span>
-      <span id="rx-status" class="status-pill">INACTIVO</span>
-    </div>
-    <button id="btn-listen" class="primary">Activar Escucha por Micrófono</button>
-    <label>Mensaje Recibido</label>
-    <div id="rx-output" class="rx-box">En espera de señal...</div>
-  </div>
-
-  <!-- MÉTRICAS BÁSICAS -->
-  <div class="metrics">
-    <div class="m-box"><div class="m-lbl">Detección</div><div class="m-val" id="m-crc">CRC-16</div></div>
-    <div class="m-box"><div class="m-lbl">Frecuencias</div><div class="m-val" id="m-freqs">1.8/2.6k</div></div>
-    <div class="m-box"><div class="m-lbl">Trama</div><div class="m-val" id="m-frame">—</div></div>
-  </div>
-
-  <!-- 2 GRÁFICAS BÁSICAS CON PALETA PASTEL CLARA -->
-  <div class="card">
-    <div class="card-title"><span>1. Forma de Onda (Dominio del Tiempo)</span></div>
-    <canvas id="cv-wave" width="360" height="115"></canvas>
-
-    <div class="card-title"><span>2. Espectro de Frecuencias (FSK)</span></div>
-    <canvas id="cv-fft" width="360" height="115"></canvas>
-  </div>
-
-  <div class="card">
-    <div class="card-title"><span>Registro de Eventos</span></div>
-    <div id="mobile-log" class="log">Sistema listo.</div>
-  </div>
-
-  <script>
-    const LAVENDER = "#7C83FD", MINT = "#38B2AC", PEACH = "#FF8C7A", GRID = "#E5E8F0";
-    const PREAMBLE = [1,0,1,0,1,0,1,0, 1,1,0,0,1,1,0,0];
-    const START_BYTE = 0x7E;
-
-    let role = "emisor";
-    let ws = null;
-    let audioCtx = null;
-    let micStream = null;
-    let scriptNode = null;
-    let analyser = null;
-    let bandpassNode = null;
-    let isListening = false;
-    let lastDrawTs = 0;
-
-    let rxBuffer = [];
-    let rxState = "SEARCH";
-    let rxBits = [];
-    let expectedBitsCount = 0;
-    let lastShownMsg = "";
-    let lastShownTime = 0;
-
-    const logEl = document.getElementById("mobile-log");
-    function addLog(msg) {
-      logEl.textContent = `[${new Date().toLocaleTimeString()}] ${msg}\n` + logEl.textContent.slice(0, 1200);
-    }
-
-    function getParams() {
-      const ultra = document.getElementById("band-select").value === "ultra";
-      const baud = parseInt(document.getElementById("baud-select").value, 10) || 25;
-      return {
-        f0: ultra ? 18500 : 1800,
-        f1: ultra ? 19500 : 2600,
-        baud
-      };
-    }
-
-    function updateFreqLabel() {
-      const { f0, f1 } = getParams();
-      document.getElementById("m-freqs").textContent = `${(f0/1000).toFixed(1)}/${(f1/1000).toFixed(1)}k`;
-      if (bandpassNode && audioCtx) {
-        const center = (f0 + f1) / 2;
-        const bw = Math.max(800, Math.abs(f1 - f0) * 1.8);
-        bandpassNode.frequency.setValueAtTime(center, audioCtx.currentTime);
-        bandpassNode.Q.setValueAtTime(center / bw, audioCtx.currentTime);
-      }
-    }
-
-    // Conexión automática silenciosa con el backend Python (sin UI visible)
-    function initSilentBridge() {
-      if (!location.protocol.startsWith("http")) return;
-      try {
-        const proto = location.protocol === "https:" ? "wss:" : "ws:";
-        const cid = "mob-" + Math.random().toString(36).slice(2, 7);
-        ws = new WebSocket(`${proto}//${location.host}/ws/mobile/${cid}`);
-        ws.onopen = () => {
-          ws.send(JSON.stringify({ type: "set_role", role }));
-        };
-        ws.onmessage = (ev) => {
-          const msg = JSON.parse(ev.data);
-          if (msg.type === "rx_message" && role === "receptor" && msg.text) {
-            showReceivedMessage(msg.text, true, msg.frame_bytes || (msg.text.length + 4));
-          }
-        };
-        ws.onclose = () => {
-          setTimeout(initSilentBridge, 3000);
-        };
-      } catch (_) {}
-    }
-
-    function showReceivedMessage(text, crcOk, frameBytes) {
-      const now = Date.now();
-      if (text === lastShownMsg && now - lastShownTime < 1200) return;
-      lastShownMsg = text;
-      lastShownTime = now;
-
-      document.getElementById("rx-output").textContent = crcOk ? text : `${text} (CRC Error)`;
-      if (frameBytes) document.getElementById("m-frame").textContent = `${frameBytes} B`;
-      const crcEl = document.getElementById("m-crc");
-      crcEl.textContent = crcOk ? "CRC OK" : "CRC ERR";
-      crcEl.style.color = crcOk ? MINT : "#D9534F";
-      addLog(crcOk ? `Mensaje recibido: "${text}"` : `Trama con error de CRC: "${text}"`);
-    }
-
-    function computeCRC16(bytes) {
-      let crc = 0;
-      for (const b of bytes) {
-        crc ^= (b << 8);
-        for (let i = 0; i < 8; i++) {
-          crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
-        }
-      }
-      return crc;
-    }
-
-    function bytesToBits(bytes) {
-      const bits = [];
-      for (const b of bytes) {
-        for (let i = 7; i >= 0; i--) bits.push((b >> i) & 1);
-      }
-      return bits;
-    }
-
-    function bitsToBytes(bits) {
-      const out = [];
-      for (let i = 0; i + 8 <= bits.length; i += 8) {
-        let v = 0;
-        for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
-        out.push(v);
-      }
-      return new Uint8Array(out);
-    }
-
-    function goertzelPower(samples, offset, len, targetFreq, fs) {
-      const omega = (2 * Math.PI * targetFreq) / fs;
-      const coeff = 2 * Math.cos(omega);
-      let s1 = 0, s2 = 0;
-      const denom = Math.max(1, len - 1);
-      for (let i = 0; i < len; i++) {
-        const win = 0.5 * (1 - Math.cos((2 * Math.PI * i) / denom));
-        const s0 = (samples[offset + i] * win) + coeff * s1 - s2;
-        s2 = s1;
-        s1 = s0;
-      }
-      return Math.max(0, (s2 * s2 + s1 * s1 - coeff * s1 * s2) / (len * len));
-    }
-
-    function drawWave(samples, color) {
-      const cv = document.getElementById("cv-wave");
-      const ctx = cv.getContext("2d");
-      const w = cv.width, h = cv.height;
-      ctx.fillStyle = "#FAFBFD";
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = GRID;
-      ctx.lineWidth = 1;
-      for (let y = h / 4; y < h; y += h / 4) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-      if (!samples || !samples.length) return;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      const step = Math.max(1, Math.floor(samples.length / 110));
-      let xIdx = 0;
-      const totalPts = Math.ceil(samples.length / step);
-      for (let i = 0; i < samples.length; i += step) {
-        const x = (xIdx / Math.max(1, totalPts - 1)) * w;
-        const y = h / 2 - samples[i] * (h * 0.42);
-        if (xIdx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        xIdx++;
-      }
-      ctx.stroke();
-    }
-
-    function drawSpectrumBars(freqBins, nyq) {
-      const cv = document.getElementById("cv-fft");
-      const ctx = cv.getContext("2d");
-      const w = cv.width, h = cv.height;
-      ctx.fillStyle = "#FAFBFD";
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = GRID;
-      ctx.lineWidth = 1;
-      for (let y = h / 4; y < h; y += h / 4) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-      if (!freqBins || !freqBins.length) return;
-      const { f0, f1 } = getParams();
-      ctx.strokeStyle = LAVENDER;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      const step = Math.max(1, Math.floor(freqBins.length / 110));
-      for (let i = 0; i < freqBins.length; i += step) {
-        const freq = (i / freqBins.length) * nyq;
-        const x = (freq / nyq) * w;
-        const db = Math.max(-90, Math.min(0, freqBins[i]));
-        const y = h - ((db + 90) / 90) * (h - 14) - 6;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      [f0, f1].forEach((f, idx) => {
-        const mx = (f / nyq) * w;
-        ctx.strokeStyle = idx === 0 ? MINT : PEACH;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, h); ctx.stroke();
-      });
-    }
-
-    async function transmitText() {
-      const text = document.getElementById("tx-text").value.trim();
-      if (!text) return addLog("Escribe un mensaje antes de transmitir.");
-
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") await audioCtx.resume();
-      const fs = audioCtx.sampleRate;
-      const { f0, f1, baud } = getParams();
-      const sps = Math.floor(fs / baud);
-
-      const payload = new TextEncoder().encode(text).slice(0, 64);
-      const body = new Uint8Array([payload.length, ...payload]);
-      const crc = computeCRC16(body);
-      const frameBytes = new Uint8Array([START_BYTE, ...body, (crc >> 8) & 0xFF, crc & 0xFF]);
-      const bits = [...PREAMBLE, ...bytesToBits(frameBytes)];
-
-      const buf = audioCtx.createBuffer(1, bits.length * sps, fs);
-      const ch = buf.getChannelData(0);
-      let phase = 0;
-      for (let b = 0; b < bits.length; b++) {
-        const freq = bits[b] ? f1 : f0;
-        const inc = (2 * Math.PI * freq) / fs;
-        for (let n = 0; n < sps; n++) {
-          ch[b * sps + n] = 0.75 * Math.sin(phase);
-          phase += inc;
-        }
-      }
-
-      const src = audioCtx.createBufferSource();
-      src.buffer = buf;
-      src.connect(audioCtx.destination);
-      src.start();
-
-      // Envío silencioso por el puente Python activo en segundo plano
-      if (ws && ws.readyState === WebSocket.OPEN) {
-        ws.send(JSON.stringify({ type: "send_text", text }));
-      }
-
-      document.getElementById("m-frame").textContent = `${frameBytes.length} B`;
-      document.getElementById("m-crc").textContent = `0x${crc.toString(16).toUpperCase().padStart(4, "0")}`;
-      document.getElementById("m-crc").style.color = LAVENDER;
-      drawWave(ch.slice(0, Math.min(ch.length, 600)), LAVENDER);
-      const bins = new Float32Array(120).fill(-85);
-      const nyq = fs / 2;
-      bins[Math.min(119, Math.floor((f0 / nyq) * 120))] = -10;
-      bins[Math.min(119, Math.floor((f1 / nyq) * 120))] = -10;
-      drawSpectrumBars(bins, nyq);
-
-      addLog(`Enviado (${f0}/${f1} Hz): "${text}"`);
-    }
-
-    function processRxAudio(chunk, fs) {
-      for (let i = 0; i < chunk.length; i++) rxBuffer.push(chunk[i]);
-
-      const { f0, f1, baud } = getParams();
-      const sps = Math.floor(fs / baud);
-      const step = Math.max(64, Math.floor(sps / 6));
-
-      while (rxBuffer.length >= sps) {
-        if (rxState === "SEARCH") {
-          const p0 = goertzelPower(rxBuffer, 0, sps, f0, fs);
-          const p1 = goertzelPower(rxBuffer, 0, sps, f1, fs);
-          const total = p0 + p1;
-          const contrast = Math.abs(p1 - p0) / (total + 1e-12);
-
-          if (total > 1e-9 && contrast > 0.30) {
-            document.getElementById("rx-status").textContent = p1 > p0 ? "TONO f1 (1)" : "TONO f0 (0)";
-          } else {
-            document.getElementById("rx-status").textContent = "ESCUCHANDO";
-          }
-
-          if (total > 1e-9 && contrast > 0.25 && rxBuffer.length >= PREAMBLE.length * sps) {
-            let matches = 0;
-            let goodContrast = 0;
-            for (let k = 0; k < PREAMBLE.length; k++) {
-              const b0 = goertzelPower(rxBuffer, k * sps, sps, f0, fs);
-              const b1 = goertzelPower(rxBuffer, k * sps, sps, f1, fs);
-              const bt = b0 + b1;
-              if (bt > 1e-9 && Math.abs(b1 - b0) / bt > 0.20) goodContrast++;
-              if ((b1 > b0 ? 1 : 0) === PREAMBLE[k]) matches++;
-            }
-            if (matches >= 13 && goodContrast >= 10) {
-              rxBuffer.splice(0, PREAMBLE.length * sps);
-              rxState = "READ_HEADER";
-              rxBits = [];
-              document.getElementById("rx-status").textContent = "RECIBIENDO...";
-              continue;
-            }
-          }
-          rxBuffer.splice(0, step);
-        } else if (rxState === "READ_HEADER") {
-          while (rxBuffer.length >= sps && rxBits.length < 16) {
-            const p0 = goertzelPower(rxBuffer, 0, sps, f0, fs);
-            const p1 = goertzelPower(rxBuffer, 0, sps, f1, fs);
-            rxBits.push(p1 > p0 ? 1 : 0);
-            rxBuffer.splice(0, sps);
-          }
-          if (rxBits.length === 16) {
-            const hdr = bitsToBytes(rxBits);
-            if (hdr[0] !== START_BYTE || hdr[1] === 0 || hdr[1] > 64) {
-              rxState = "SEARCH";
-              rxBits = [];
-              document.getElementById("rx-status").textContent = "ESCUCHANDO";
-            } else {
-              expectedBitsCount = (hdr[1] + 2) * 8;
-              rxState = "READ_BODY";
-              rxBits = [...rxBits.slice(8)];
-            }
-          } else break;
-        } else if (rxState === "READ_BODY") {
-          while (rxBuffer.length >= sps && rxBits.length < 8 + expectedBitsCount) {
-            const p0 = goertzelPower(rxBuffer, 0, sps, f0, fs);
-            const p1 = goertzelPower(rxBuffer, 0, sps, f1, fs);
-            rxBits.push(p1 > p0 ? 1 : 0);
-            rxBuffer.splice(0, sps);
-          }
-          if (rxBits.length === 8 + expectedBitsCount) {
-            const allBytes = bitsToBytes(rxBits);
-            const body = allBytes.slice(0, allBytes.length - 2);
-            const rxCrc = (allBytes[allBytes.length - 2] << 8) | allBytes[allBytes.length - 1];
-            const calcCrc = computeCRC16(body);
-            const text = new TextDecoder().decode(body.slice(1));
-            showReceivedMessage(text, rxCrc === calcCrc, allBytes.length + 1);
-            rxState = "SEARCH";
-            rxBits = [];
-            document.getElementById("rx-status").textContent = "ESCUCHANDO";
-          } else break;
-        }
-      }
-      if (rxBuffer.length > fs * 5) rxBuffer.splice(0, rxBuffer.length - fs * 2);
-    }
-
-    async function toggleListening() {
-      const btn = document.getElementById("btn-listen");
-      if (isListening) {
-        isListening = false;
-        if (scriptNode) scriptNode.disconnect();
-        if (micStream) micStream.getTracks().forEach(t => t.stop());
-        btn.textContent = "Activar Escucha por Micrófono";
-        btn.className = "primary";
-        document.getElementById("rx-status").textContent = "INACTIVO";
-        return;
-      }
-
-      try {
-        micStream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
-        });
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") await audioCtx.resume();
-
-        const src = audioCtx.createMediaStreamSource(micStream);
-
-        // Filtro pasa-banda para rechazar ruido ambiental fuera de [f0, f1]
-        const { f0, f1 } = getParams();
-        const center = (f0 + f1) / 2;
-        const bw = Math.max(800, Math.abs(f1 - f0) * 1.8);
-        bandpassNode = audioCtx.createBiquadFilter();
-        bandpassNode.type = "bandpass";
-        bandpassNode.frequency.value = center;
-        bandpassNode.Q.value = center / bw;
-
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 512;
-        scriptNode = audioCtx.createScriptProcessor(2048, 1, 1);
-
-        const timeData = new Float32Array(analyser.fftSize);
-        const freqData = new Float32Array(analyser.frequencyBinCount);
-
-        scriptNode.onaudioprocess = (e) => {
-          e.outputBuffer.getChannelData(0).fill(0);
-          if (!isListening || role !== "receptor") return;
-          processRxAudio(e.inputBuffer.getChannelData(0), audioCtx.sampleRate);
-
-          const now = performance.now();
-          if (now - lastDrawTs > 90) {
-            lastDrawTs = now;
-            analyser.getFloatTimeDomainData(timeData);
-            analyser.getFloatFrequencyData(freqData);
-            drawWave(timeData, MINT);
-            drawSpectrumBars(freqData, audioCtx.sampleRate / 2);
-          }
-        };
-
-        src.connect(bandpassNode);
-        bandpassNode.connect(analyser);
-        bandpassNode.connect(scriptNode);
-        scriptNode.connect(audioCtx.destination);
-
-        isListening = true;
-        rxBuffer = [];
-        rxState = "SEARCH";
-        btn.textContent = "Detener Escucha";
-        btn.className = "peach";
-        document.getElementById("rx-status").textContent = "ESCUCHANDO";
-        addLog("Micrófono activo con filtro pasa-banda anti-ruido.");
-      } catch (err) {
-        addLog("No se pudo abrir el micrófono: " + err.message);
-      }
-    }
-
-    document.getElementById("btn-swap").addEventListener("click", () => {
-      if (isListening) toggleListening();
-      role = role === "emisor" ? "receptor" : "emisor";
-      const badge = document.getElementById("role-badge");
-      badge.textContent = role.toUpperCase();
-      badge.className = "role-badge" + (role === "receptor" ? " rx" : "");
-      document.getElementById("tx-panel").style.display = role === "emisor" ? "block" : "none";
-      document.getElementById("rx-panel").style.display = role === "receptor" ? "block" : "none";
-      document.getElementById("btn-swap").textContent =
-        role === "emisor" ? "⇄ Cambiar a Receptor (Half-Duplex)" : "⇄ Cambiar a Emisor (Half-Duplex)";
-      if (ws && ws.readyState === WebSocket.OPEN) {
-        ws.send(JSON.stringify({ type: "set_role", role }));
-      }
-      addLog("Rol cambiado a: " + role.toUpperCase());
-    });
-
-    document.getElementById("btn-send").addEventListener("click", transmitText);
-    document.getElementById("btn-listen").addEventListener("click", toggleListening);
-    document.getElementById("band-select").addEventListener("change", updateFreqLabel);
-
-    updateFreqLabel();
-    drawWave([], LAVENDER);
-    drawSpectrumBars([], 24000);
-    initSilentBridge();
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('/static/sw.js').catch(() => {}));
-    }
-  </script>
 </body>
 </html>

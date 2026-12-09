@@ -1,0 +1,14 @@
+.venv/
+.vercel/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+graphify-out/
+.graphify_cache/
+.env*
+logs/
+certs/
+
+.vercel
+.env*

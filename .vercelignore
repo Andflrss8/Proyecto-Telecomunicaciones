@@ -1,0 +1,15 @@
+.git/
+.vercel/
+.venv/
+node_modules/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+graphify-out/
+.graphify_cache/
+certs/
+logs/
+android_app/
+tests/
+.env*
+telecom_demo_osciloscopio.png

@@ -7,6 +7,19 @@ from fastapi.testclient import TestClient
 from app.server import create_app
 
 
+def test_chat_entrypoints_and_laboratory():
+    client = TestClient(create_app(simulated_only=True))
+    assert client.get("/").text == client.get("/mobile").text
+    assert "Chat por sonido" in client.get("/").text
+    lab = client.get("/lab").text
+    assert "Así viaja un mensaje" in lab
+    assert lab.count('data-step="') == 5
+    assert "1.1 · Componentes" in lab and "2.4 · Control de flujo" in lab
+    for asset in ("chat.js", "chat.css", "acoustic.js", "acoustic-link.js", "microphone-worklet.js", "lab.js", "lab.css", "lab-demo.js"):
+        assert client.get(f"/static/{asset}").status_code == 200
+    assert "javascript" in client.get("/sw.js").headers["content-type"]
+
+
 def test_api_status_and_role_swap():
     app = create_app(simulated_only=True)
     client = TestClient(app)
@@ -75,4 +88,4 @@ def test_api_transmit_export_scenarios_and_mobile_route():
 
     r_mob = client.get("/mobile")
     assert r_mob.status_code == 200
-    assert "TELECOM-LAB MÓVIL" in r_mob.text
+    assert "AstraComms" in r_mob.text

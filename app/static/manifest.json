@@ -1,12 +1,12 @@
 {
-  "name": "Telecom-Lab FSK",
-  "short_name": "TelecomLab",
-  "description": "Enlace ultrasónico y acústico FSK Half-Duplex",
-  "start_url": "/mobile",
+  "name": "AstraComms · Chat por sonido",
+  "short_name": "AstraComms",
+  "description": "Mensajes cercanos por sonido",
+  "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#14110F",
-  "theme_color": "#FFB000",
+  "background_color": "#241b16",
+  "theme_color": "#241b16",
   "icons": [
     {
       "src": "/static/icon-192.png",

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -35,13 +36,16 @@ from viz.plots import export_frames_csv, export_result_png
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 LOGS_DIR = BASE_DIR / "logs"
-LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Log técnico en archivo aparte (sin exponer trazas crudas al usuario)
 logger = logging.getLogger("telecom")
 if not logger.handlers:
     logger.setLevel(logging.INFO)
-    fh = logging.FileHandler(LOGS_DIR / "telecom.log", encoding="utf-8")
+    if os.environ.get("VERCEL"):
+        fh = logging.StreamHandler()
+    else:
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        fh = logging.FileHandler(LOGS_DIR / "telecom.log", encoding="utf-8")
     fh.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
     logger.addHandler(fh)
 
@@ -76,15 +80,20 @@ def create_app(simulated_only: bool = True) -> FastAPI:
     if STATIC_DIR.exists():
         app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
-    @app.get("/", response_class=HTMLResponse)
+    @app.get("/lab", response_class=HTMLResponse)
     async def index() -> HTMLResponse:
-        html_file = STATIC_DIR / "index.html"
+        html_file = STATIC_DIR / "lab.html"
         return HTMLResponse(html_file.read_text(encoding="utf-8"))
 
+    @app.get("/", response_class=HTMLResponse)
     @app.get("/mobile", response_class=HTMLResponse)
     async def mobile_view() -> HTMLResponse:
         html_file = STATIC_DIR / "mobile.html"
         return HTMLResponse(html_file.read_text(encoding="utf-8"))
+
+    @app.get("/sw.js")
+    async def service_worker() -> Response:
+        return Response((STATIC_DIR / "sw.js").read_text(encoding="utf-8"), media_type="application/javascript")
 
     @app.get("/api/status")
     async def get_status() -> Dict[str, Any]:

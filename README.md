@@ -1,6 +1,108 @@
 # TELECOM-LAB — Transmisión de Texto por Sonido Ultrasónico (FSK + ARQ + Hamming)
 
-Proyecto escolar completo para la materia de **Telecomunicaciones**. Permite enviar y recibir mensajes de texto (UTF-8) entre dispositivos usando **ondas acústicas ultrasónicas** (> 18 kHz, imperceptibles por su *frecuencia*, no por su intensidad en decibeles) a través del **aire** como medio de transmisión no guiado.
+La pantalla principal (`/`, también disponible en `/mobile`) es un **chat por sonido**.
+El laboratorio (`/lab`) ofrece un recorrido de cinco temas para la exposición.
+
+Publicado en **https://astracomms.vercel.app** con Python 3.14 y el punto de
+entrada `asgi:app`. Vercel instala las dependencias de `pyproject.toml`.
+Para actualizar el despliegue desde esta carpeta vinculada:
+
+```powershell
+npx vercel@latest deploy --prod
+```
+
+En Vercel los registros se envían a consola y la caché de Matplotlib se guarda
+en el directorio temporal. `.vercelignore` excluye certificados, registros,
+entornos locales y archivos de desarrollo. El chat procesa el audio localmente
+en cada navegador; no envía los mensajes al servidor.
+
+Para probar el chat, recarga la web con HTTPS en **ambos** dispositivos, activa
+la escucha y permite el micrófono en ambos. Escribe un mensaje corto y pulsa
+**Enviar**. La bocina emite FSK; el receptor corrige errores, comprueba CRC-16
+y devuelve una confirmación también por sonido. No se envía el texto por red.
+Cada dispositivo puede enviar y recibir por turnos; la escucha continúa entre
+mensajes mientras la app siga abierta, visible y con el audio activo.
+
+La emisión predeterminada usa 18.5/19.5 kHz, 240 baudios y nivel digital del 10%.
+El receptor busca ambas velocidades y las dos bandas altas que admite el equipo.
+Si seleccionas la banda audible en Ajustes, selecciónala en ambos equipos.
+El nivel digital no mide decibeles ni garantiza que la emisión sea inaudible.
+Los mensajes admiten hasta 64 bytes UTF-8, sin recorte silencioso. El historial
+permanece en memoria y se borra al recargar.
+
+**Prueba entre equipos:** en Ajustes pulsa **Preparar receptor** en un equipo y
+**Probar canal** en el otro. Mantén ambos visibles y cerca, sin cambiar el volumen
+durante la prueba. Se prueban dos bandas cercanas al ultrasonido con niveles de
+10% y 22%, y una velocidad menor cuando corresponde. Si seleccionaste la banda
+audible, solo se prueba esa banda. Los canales que responden se prueban dos
+veces más con el mismo receptor. Se requieren al menos dos respuestas y se
+prefiere la combinación más consistente, considerando el peor resultado en
+ambas direcciones. El canal ganador
+se configura en ambos mediante un intercambio acústico. Si no hay respuesta,
+la app informa el fallo y no inventa una recomendación. La preparación dura
+150 segundos; la duración del barrido depende de cuántos canales respondan.
+Prueba de nuevo si
+cambias los dispositivos, la distancia, la orientación o el volumen del sistema.
+
+El chat usa un protocolo acústico v3, independiente del simulador del laboratorio:
+
+- Bloques de hasta 16 bytes con CRC-16, Hamming extendido (8,4) e intercalado de
+  ocho palabras. Corrige un bit por palabra; el CRC descarta daño no recuperable.
+- Filtro de banda, búsqueda del mejor alineamiento del preámbulo y ajuste de
+  fase de símbolo durante la recepción. El decodificador puede reconsiderar
+  decisiones de bits débiles y solo acepta resultados con CRC válido.
+- Hasta tres intentos por bloque. Tras un fallo, el emisor baja a 120 baudios.
+  Si falla de nuevo puede probar la otra banda alta sin subir el nivel. Los
+  bloques siguientes usan el ajuste que funcionó.
+- Reensamble UTF-8 antes de mostrar el mensaje y supresión de duplicados.
+- Un receptor seleccionado confirma los bloques; los demás siguen recibiendo
+  la difusión. «Recibido por un dispositivo» confirma al menos uno, no todos.
+  Las respuestas iniciales usan ranuras aleatorias para reducir colisiones.
+- «Sin confirmación» puede significar que el mensaje llegó pero se perdió la
+  respuesta: revisa el receptor antes de volver a enviarlo manualmente.
+- Fase continua, transiciones de frecuencia suaves y entrada/salida gradual;
+  captura mediante AudioWorklet, con ScriptProcessor solo en navegadores antiguos.
+
+Esta versión requiere actualizar ambos navegadores: el formato anterior de
+dos tonos a 25/40 baudios no es compatible con el nuevo chat. `/lab` conserva
+su protocolo y sus controles originales.
+
+Es una difusión acústica cercana sin cifrado: cualquier receptor compatible en
+alcance puede escucharla. La audibilidad y el alcance dependen de los equipos y
+de las personas; aún se requiere una prueba entre dispositivos físicos.
+El proyecto Android conserva su vista previa anterior hasta actualizar sus assets.
+
+Pruebas del chat: `node --test tests/test_acoustic.cjs tests/test_acoustic_link.cjs tests/test_chat_ui.cjs`.
+Incluyen PCM con ruido/eco, errores corregibles y no corregibles, relojes distintos,
+pérdida de bloques/confirmaciones, colisiones, cancelación y calibración con fallo.
+Son pruebas sintéticas: no demuestran alcance, silencio ni robustez en tus equipos.
+Las pruebas Python de
+API y laboratorio se ejecutan con `python -m pytest -q`.
+
+### Laboratorio para la exposición
+
+`/lab` muestra un tema a la vez, con un ejemplo editable y una frase breve para
+explicarlo. El recorrido sigue cinco apartados del temario del curso:
+
+1. **1.1 Componentes:** emisor, receptor, medio, código y protocolo.
+2. **2.2 Medio no guiado:** sonido que viaja por el aire.
+3. **3.2 Modulación digital:** FSK con dos tonos para representar los bits.
+4. **2.3 Detección y corrección:** Hamming y comprobación CRC-16.
+5. **2.4 Control de flujo:** un bloque por turno, confirmación y reintento.
+
+Los ejemplos usan `acoustic.js` y `acoustic-link.js`, los mismos módulos del
+chat. La simulación es local y acelerada; no reproduce sonido, no captura el
+micrófono y no demuestra el alcance real. Permite corregir un bit, rechazar daño
+mayor y perder un bloque para observar la retransmisión. La prueba física se
+hace desde el chat. Pruebas: `node --test tests/test_lab_demo.cjs`.
+
+El HTML y los controles del laboratorio anterior se conservan en `index.html`,
+`styles.css` y `app.js`; sus opciones adicionales no forman parte del recorrido.
+
+<details>
+<summary>Documentación del laboratorio anterior</summary>
+
+Proyecto escolar para la materia de **Telecomunicaciones**. Permite enviar y recibir mensajes de texto (UTF-8) entre dispositivos usando **ondas acústicas de alta frecuencia** (18.5/19.5 kHz por defecto) a través del **aire** como medio de transmisión no guiado. Su audibilidad depende del equipo y de la capacidad auditiva de cada persona.
 
 Incluye un **panel de control tipo osciloscopio de laboratorio**, **canal simulado** con inyección de perturbaciones, backend real para PC (`sounddevice`), **puente móvil HTTPS** con **intercambio dinámico de rol (Emisor ↔ Receptor)** dentro de la misma aplicación para demostrar **Half-Duplex**, y un **proyecto Android (`android_app/`)** listo para compilar a `.apk`.
 
@@ -187,3 +289,5 @@ Este proyecto **no implementa** interfaces físicas seriales cableadas, pero la 
 - **Respuesta en frecuencia de hardware móvil:** Muchos teléfonos atenúan severamente arriba de 18–20 kHz; usar el modo audible de respaldo (1–4 kHz) cuando la calibración lo indique.
 - **Compilación de `.apk`:** Requiere Android Studio / Android SDK para empaquetar `android_app/` en binario `.apk` firmado.
 - **Mejoras futuras:** Modulación OFDM o Chirp (CSS) para mayor alcance en aulas ruidosas y compilación nativa de DSP en Android vía Chaquopy.
+
+</details>
