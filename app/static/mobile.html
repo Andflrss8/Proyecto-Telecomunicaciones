@@ -1,120 +1,208 @@
 <!DOCTYPE html>
+<!-- Fija el idioma para el navegador y las herramientas de lectura. -->
 <html lang="es">
+<!-- Agrupa los recursos y metadatos de la página. -->
 <head>
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta charset="UTF-8">
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Establece el nombre de la pestaña. -->
   <title>AstraComms · Chat por sonido</title>
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta name="theme-color" content="#241b16">
+  <!-- Vincula un recurso del documento. -->
   <link rel="manifest" href="/static/manifest.json">
+  <!-- Vincula un recurso del documento. -->
   <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <!-- Vincula un recurso del documento. -->
   <link rel="stylesheet" href="/static/chat.css">
+  <!-- Carga el código que da comportamiento a la interfaz. -->
   <script src="/static/acoustic.js" defer></script>
+  <!-- Carga el código que da comportamiento a la interfaz. -->
   <script src="/static/acoustic-link.js" defer></script>
+  <!-- Carga el código que da comportamiento a la interfaz. -->
   <script src="/static/chat.js" defer></script>
 </head>
+<!-- Contiene la interfaz visible. -->
 <body>
+  <!-- Agrupa esta zona de la interfaz. Aplica el estilo «app». -->
   <div class="app">
+    <!-- Agrupa la marca y la navegación. -->
     <header class="topbar">
+      <!-- Navega al destino que se indica en el enlace. -->
       <a class="brand" href="/" aria-label="AstraComms, inicio">
+        <!-- Contiene un dibujo vectorial capaz de adaptarse a distintos tamaños. -->
         <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <!-- Dibuja el círculo con el centro y radio indicados. -->
           <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width=".8"/>
+          <!-- Dibuja el trazo descrito por estas coordenadas. -->
           <path d="m18 1 4.5 12.5L35 18l-12.5 4.5L18 35l-4.5-12.5L1 18l12.5-4.5Z" stroke="currentColor" stroke-width="1.1"/>
+          <!-- Dibuja el trazo descrito por estas coordenadas. -->
           <path d="m18 11 4 7-4 7-4-7Z" fill="currentColor"/>
+          <!-- Dibuja el trazo descrito por estas coordenadas. -->
           <path d="m7 7 3 3m16 16 3 3M7 29l3-3M26 10l3-3" stroke="currentColor" stroke-width=".8"/>
         </svg>
+        <!-- Delimita un fragmento dentro de una línea. -->
         <span>AstraComms</span>
       </a>
+      <!-- Mantiene el panel plegado hasta que se abre. -->
       <details class="settings">
+        <!-- Ofrece el control para abrir o cerrar el panel. -->
         <summary>Ajustes <span aria-hidden="true">⌄</span></summary>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «settings-panel». -->
         <div class="settings-panel">
           <h2>El mismo canal en ambos celulares</h2>
+          <!-- Asocia el texto visible con su control. -->
           <label for="band-select">Banda de sonido</label>
+          <!-- Permite escoger un valor definido por el programa. Usa el identificador «band-select» para encontrar este elemento. -->
           <select id="band-select">
+            <!-- Define una opción seleccionable. -->
             <option value="ultra">Ultrasónica · 18.5 / 19.5 kHz</option>
+            <!-- Define una opción seleccionable. -->
             <option value="high">Ultrasónica · 19.5 / 20.5 kHz</option>
+            <!-- Define una opción seleccionable. -->
             <option value="audible">Audible · prueba de compatibilidad</option>
           </select>
+          <!-- Asocia el texto visible con su control. -->
           <label for="baud-select">Velocidad</label>
+          <!-- Permite escoger un valor definido por el programa. Usa el identificador «baud-select» para encontrar este elemento. -->
           <select id="baud-select">
+            <!-- Define una opción seleccionable. -->
             <option value="240">240 baudios · baja a 120 si falla</option>
+            <!-- Define una opción seleccionable. -->
             <option value="120">120 baudios · más tolerante</option>
           </select>
+          <!-- Asocia el texto visible con su control. -->
           <label for="level-select">Nivel de emisión</label>
+          <!-- Permite escoger un valor definido por el programa. Usa el identificador «level-select» para encontrar este elemento. -->
           <select id="level-select">
+            <!-- Define una opción seleccionable. -->
             <option value="0.1">Bajo · 10%</option>
+            <!-- Define una opción seleccionable. -->
             <option value="0.22">Medio · 22%</option>
+            <!-- Define una opción seleccionable. -->
             <option value="0.3">Alto · 30%</option>
           </select>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «calibration-actions». -->
           <div class="calibration-actions">
+            <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-prepare» para encontrar este elemento. -->
             <button id="btn-prepare" type="button">Preparar receptor</button>
+            <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-calibrate» para encontrar este elemento. -->
             <button id="btn-calibrate" type="button">Probar canal</button>
           </div>
+          <!-- Presenta este fragmento de la explicación. Usa el identificador «calibration-status» para encontrar este elemento. -->
           <p id="calibration-status" role="status">En un equipo pulsa «Preparar receptor» y en el otro «Probar canal». La prueba comprueba varias veces cada canal que responde.</p>
+          <!-- Presenta este fragmento de la explicación. Usa el identificador «audio-info» para encontrar este elemento. -->
           <p id="audio-info">Activa la escucha en ambos equipos para confirmar la recepción. Mantén la app visible.</p>
+          <!-- Presenta este fragmento de la explicación. -->
           <p>Es una difusión cercana sin cifrado: cualquier equipo que escuche este canal puede recibirla. La banda ultrasónica puede ser perceptible para algunas personas.</p>
+          <!-- Navega al destino que se indica en el enlace. -->
           <a href="/lab">Abrir laboratorio de Telecomunicaciones ↗</a>
         </div>
       </details>
     </header>
 
+    <!-- Contiene la función principal de la página. -->
     <main>
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «eye-stage». -->
       <div class="eye-stage" aria-hidden="true">
+        <!-- Agrupa esta zona de la interfaz. Usa el identificador «arcane-eye» para encontrar este elemento. -->
         <div class="arcane-eye" id="arcane-eye">
+          <!-- Contiene un dibujo vectorial capaz de adaptarse a distintos tamaños. -->
           <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Define recursos reutilizables por el dibujo. -->
             <defs>
+              <!-- Desvanece el color desde el centro hacia el borde. Usa el identificador «eye-light» para encontrar este elemento. -->
               <radialGradient id="eye-light">
+                <!-- Define un punto del degradado. -->
                 <stop stop-color="#c08cf5" stop-opacity=".16"/>
+                <!-- Define un punto del degradado. -->
                 <stop offset="1" stop-color="#a55cdd" stop-opacity="0"/>
               </radialGradient>
+              <!-- Desvanece el color desde el centro hacia el borde. Usa el identificador «iris-surface» para encontrar este elemento. -->
               <radialGradient id="iris-surface" cx="36%" cy="28%" r="80%">
+                <!-- Define un punto del degradado. -->
                 <stop stop-color="#a47ac2"/>
+                <!-- Define un punto del degradado. -->
                 <stop offset=".65" stop-color="#795096"/>
+                <!-- Define un punto del degradado. -->
                 <stop offset="1" stop-color="#4b305f"/>
               </radialGradient>
+              <!-- Recorta los trazos interiores conforme al contorno indicado. Usa el identificador «eye-mask» para encontrar este elemento. -->
               <clipPath id="eye-mask"><path d="M66 120Q200 8 334 120Q200 232 66 120Z"/></clipPath>
             </defs>
+            <!-- Traza el óvalo que usa el dibujo. -->
             <ellipse class="eye-halo" cx="200" cy="120" rx="175" ry="110" fill="url(#eye-light)"/>
+            <!-- Agrupa trazos que comparten propiedades. Aplica el estilo «eye-open». -->
             <g class="eye-open">
+              <!-- Agrupa trazos que comparten propiedades. -->
               <g clip-path="url(#eye-mask)">
+                <!-- Agrupa trazos que comparten propiedades. Aplica el estilo «eye-gaze». -->
                 <g class="eye-gaze">
+                  <!-- Dibuja el círculo con el centro y radio indicados. -->
                   <circle cx="200" cy="120" r="34" fill="url(#iris-surface)" stroke="#ae80ce" stroke-width="1"/>
+                  <!-- Dibuja el trazo descrito por estas coordenadas. -->
                   <path class="eye-pupil" d="M200 91Q214 120 200 149Q186 120 200 91Z" fill="#e3baff"/>
                 </g>
+                <!-- Dibuja el trazo descrito por estas coordenadas. -->
                 <path d="M66 120Q200 232 334 120" stroke="#241b16" stroke-opacity=".6" stroke-width="11"/>
+                <!-- Dibuja el trazo descrito por estas coordenadas. -->
                 <path class="eye-specular" d="M190 108Q196 104 202 107" stroke="#eedbff" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"/>
               </g>
+              <!-- Dibuja el trazo descrito por estas coordenadas. -->
               <path d="M66 120Q200 8 334 120" stroke="#be91e2" stroke-width="1.8"/>
+              <!-- Dibuja el trazo descrito por estas coordenadas. -->
               <path d="M66 120Q200 232 334 120" stroke="#be91e2" stroke-opacity=".7" stroke-width="1.8"/>
             </g>
+            <!-- Agrupa trazos que comparten propiedades. Aplica el estilo «eye-closed». -->
             <g class="eye-closed" stroke="#be91e2" stroke-width="1.8" stroke-linecap="round">
+              <!-- Dibuja el trazo descrito por estas coordenadas. -->
               <path d="M66 120Q200 188 334 120"/>
             </g>
           </svg>
         </div>
       </div>
+      <!-- Agrupa un apartado de la página. Aplica el estilo «conversation». -->
       <section class="conversation" aria-label="Chat por sonido">
+        <!-- Agrupa esta zona de la interfaz. Usa el identificador «messages» para encontrar este elemento. -->
         <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Mensajes">
+          <!-- Agrupa esta zona de la interfaz. Usa el identificador «empty-state» para encontrar este elemento. -->
           <div class="empty-state" id="empty-state">
             <h3>No dejes que nadie más escuche</h3>
+            <!-- Presenta este fragmento de la explicación. -->
             <p>Activa la escucha en ambos dispositivos<br>y envía tu primer mensaje.</p>
           </div>
         </div>
 
+        <!-- Agrupa esta zona de la interfaz. Usa el identificador «notice» para encontrar este elemento. -->
         <div id="notice" class="notice" role="status" hidden></div>
+        <!-- Agrupa los campos y botones de una misma operación. Usa el identificador «message-form» para encontrar este elemento. -->
         <form id="message-form" class="composer">
+          <!-- Asocia el texto visible con su control. -->
           <label class="sr-only" for="tx-text">Tu mensaje</label>
+          <!-- Captura un mensaje que puede ocupar varias líneas. Usa el identificador «tx-text» para encontrar este elemento. -->
           <textarea id="tx-text" rows="1" placeholder="Escribe un mensaje…" aria-describedby="byte-count send-hint" maxlength="128"></textarea>
+          <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-send» para encontrar este elemento. -->
           <button id="btn-send" type="submit">Enviar <span aria-hidden="true">↑</span></button>
+          <!-- Delimita un fragmento dentro de una línea. Usa el identificador «send-hint» para encontrar este elemento. -->
           <span class="composer-hint" id="send-hint" hidden></span>
         </form>
       </section>
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «channel-controls». -->
       <div class="channel-controls">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «listen-control». -->
         <div class="listen-control">
+          <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-listen» para encontrar este elemento. -->
           <button id="btn-listen" class="listen-switch" type="button" role="switch" aria-checked="false" aria-label="Escucha" aria-describedby="listen-status"><span></span></button>
+          <!-- Agrupa esta zona de la interfaz. -->
           <div><span class="control-label">Escucha</span><span id="listen-status" class="sr-only" role="status">Desactivada</span></div>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «channel-meta». -->
         <div class="channel-meta">
+          <!-- Delimita un fragmento dentro de una línea. Usa el identificador «byte-count» para encontrar este elemento. -->
           <span class="byte-count" id="byte-count" role="status" hidden></span>
+          <!-- Delimita un fragmento dentro de una línea. Usa el identificador «channel-tag» para encontrar este elemento. -->
           <span class="channel-tag" id="channel-tag">Ultrasónico</span>
         </div>
       </div>

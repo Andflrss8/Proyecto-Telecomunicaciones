@@ -1,2 +1,4 @@
+// Configura «include» para la compilación de Android.
 include ':app'
+// Configura «rootProject.name» para la compilación de Android.
 rootProject.name = 'TelecomUltrasonico'

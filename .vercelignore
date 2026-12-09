@@ -1,15 +1,30 @@
+# Excluye «.git/» del despliegue.
 .git/
+# Excluye «.vercel/» del despliegue.
 .vercel/
+# Excluye «.venv/» del despliegue.
 .venv/
+# Excluye «node_modules/» del despliegue.
 node_modules/
+# Excluye «**/__pycache__/» del despliegue.
 **/__pycache__/
+# Excluye «**/*.pyc» del despliegue.
 **/*.pyc
+# Excluye «.pytest_cache/» del despliegue.
 .pytest_cache/
+# Excluye «graphify-out/» del despliegue.
 graphify-out/
+# Excluye «.graphify_cache/» del despliegue.
 .graphify_cache/
+# Excluye «certs/» del despliegue.
 certs/
+# Excluye «logs/» del despliegue.
 logs/
+# Excluye «android_app/» del despliegue.
 android_app/
+# Excluye «tests/» del despliegue.
 tests/
+# Excluye «.env*» del despliegue.
 .env*
+# Excluye «telecom_demo_osciloscopio.png» del despliegue.
 telecom_demo_osciloscopio.png

@@ -1,21 +1,30 @@
+<!-- Declara este elemento del manifiesto de Android. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.telecom.ultrasonico">
 
+    <!-- Declara un permiso requerido por la aplicación. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Declara un permiso requerido por la aplicación. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Declara un permiso requerido por la aplicación. -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
+    <!-- Declara este elemento del manifiesto de Android. -->
     <application
         android:allowBackup="true"
         android:label="Telecom-Lab FSK"
         android:usesCleartextTraffic="true"
         android:theme="@android:style/Theme.NoTitleBar">
+        <!-- Registra la actividad que aloja la vista web. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize">
+            <!-- Identifica cuándo Android puede abrir esta actividad. -->
             <intent-filter>
+                <!-- Declara este elemento del manifiesto de Android. -->
                 <action android:name="android.intent.action.MAIN" />
+                <!-- Declara este elemento del manifiesto de Android. -->
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

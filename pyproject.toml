@@ -1,17 +1,32 @@
+# Abre esta sección de la configuración de Vercel o del proyecto Python.
 [project]
+# Establece «name».
 name = "astracomms"
+# Establece «version».
 version = "0.1.0"
+# Establece «requires-python».
 requires-python = ">=3.14,<3.15"
+# Establece «dependencies».
 dependencies = [
+  # Establece «"numpy>».
   "numpy>=1.26.0",
+  # Establece «"scipy>».
   "scipy>=1.12.0",
+  # Establece «"sounddevice>».
   "sounddevice>=0.4.6",
+  # Establece «"fastapi>».
   "fastapi>=0.115.0",
+  # Establece «"uvicorn[standard]>».
   "uvicorn[standard]>=0.30.0",
+  # Establece «"websockets>».
   "websockets>=13.0",
+  # Establece «"matplotlib>».
   "matplotlib>=3.9.0",
+  # Establece «"cryptography>».
   "cryptography>=42.0.0",
 ]
 
+# Abre esta sección de la configuración de Vercel o del proyecto Python.
 [tool.vercel]
+# Establece «entrypoint».
 entrypoint = "asgi:app"

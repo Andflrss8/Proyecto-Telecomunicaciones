@@ -1,10 +1,20 @@
+# Instala «numpy» al preparar el entorno Python.
 numpy>=1.26.0
+# Instala «scipy» al preparar el entorno Python.
 scipy>=1.12.0
+# Instala «sounddevice» al preparar el entorno Python.
 sounddevice>=0.4.6
+# Instala «fastapi» al preparar el entorno Python.
 fastapi>=0.115.0
+# Instala «uvicorn[standard]» al preparar el entorno Python.
 uvicorn[standard]>=0.30.0
+# Instala «websockets» al preparar el entorno Python.
 websockets>=13.0
+# Instala «matplotlib» al preparar el entorno Python.
 matplotlib>=3.9.0
+# Instala «cryptography» al preparar el entorno Python.
 cryptography>=42.0.0
+# Instala «httpx2» al preparar el entorno Python.
 httpx2>=0.27.0
+# Instala «pytest» al preparar el entorno Python.
 pytest>=8.0.0

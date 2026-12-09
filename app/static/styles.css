@@ -1,300 +1,519 @@
+/* Declara los colores y medidas que reutiliza la hoja de estilos. */
 :root {
+  /* Configura la propiedad visual «--bg». */
   --bg: #14110F;
+  /* Configura la propiedad visual «--panel». */
   --panel: #1B1714;
+  /* Configura la propiedad visual «--panel-alt». */
   --panel-alt: #211C18;
+  /* Configura la propiedad visual «--border». */
   --border: #383028;
+  /* Configura la propiedad visual «--text». */
   --text: #EDE6D6;
+  /* Configura la propiedad visual «--muted». */
   --muted: #9E9484;
+  /* Configura la propiedad visual «--amber». */
   --amber: #FFB000;
+  /* Configura la propiedad visual «--teal». */
   --teal: #3DD6C6;
+  /* Configura la propiedad visual «--red». */
   --red: #D8553B;
+  /* Configura la propiedad visual «--font-mono». */
   --font-mono: 'IBM Plex Mono', Consolas, monospace;
+  /* Configura la propiedad visual «--font-head». */
   --font-head: 'Barlow Condensed', Arial Narrow, sans-serif;
 }
 
+/* Establece el estilo de «*». */
 * {
+  /* Configura la propiedad visual «box-sizing». */
   box-sizing: border-box;
+  /* Configura la propiedad visual «border-radius». */
   border-radius: 0 !important;
 }
 
+/* Establece el estilo de «body». */
 body {
+  /* Separa este elemento de los demás por fuera del borde. */
   margin: 0;
+  /* Pinta el fondo de este elemento. */
   background: var(--bg);
+  /* Usa este color para el texto o el dibujo. */
   color: var(--text);
+  /* Configura la propiedad visual «font-family». */
   font-family: var(--font-mono);
+  /* Configura la propiedad visual «font-size». */
   font-size: 12px;
+  /* Ajusta la separación vertical entre líneas de texto. */
   line-height: 1.4;
 }
 
+/* Establece el estilo de «.topbar». */
 .topbar {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: flex;
+  /* Configura la propiedad visual «flex-wrap». */
   flex-wrap: wrap;
+  /* Configura la propiedad visual «align-items». */
   align-items: center;
+  /* Configura la propiedad visual «justify-content». */
   justify-content: space-between;
+  /* Separa las filas o columnas del grupo. */
   gap: 10px;
+  /* Deja espacio entre el borde y el contenido. */
   padding: 10px 14px;
+  /* Pinta el fondo de este elemento. */
   background: var(--panel);
+  /* Configura la propiedad visual «border-bottom». */
   border-bottom: 1px solid var(--border);
 }
 
+/* Establece el estilo de «.brand». */
 .brand {
+  /* Configura la propiedad visual «font-family». */
   font-family: var(--font-head);
+  /* Configura la propiedad visual «font-size». */
   font-size: 20px;
+  /* Configura la propiedad visual «letter-spacing». */
   letter-spacing: 0.08em;
+  /* Configura la propiedad visual «text-transform». */
   text-transform: uppercase;
+  /* Usa este color para el texto o el dibujo. */
   color: var(--amber);
+  /* Configura la propiedad visual «font-weight». */
   font-weight: 700;
 }
 
+/* Establece el estilo de «.leds». */
 .leds {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: flex;
+  /* Configura la propiedad visual «align-items». */
   align-items: center;
+  /* Separa las filas o columnas del grupo. */
   gap: 14px;
+  /* Configura la propiedad visual «flex-wrap». */
   flex-wrap: wrap;
 }
 
+/* Establece el estilo de «.led-item». */
 .led-item {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: flex;
+  /* Configura la propiedad visual «align-items». */
   align-items: center;
+  /* Separa las filas o columnas del grupo. */
   gap: 6px;
+  /* Configura la propiedad visual «font-size». */
   font-size: 11px;
+  /* Configura la propiedad visual «text-transform». */
   text-transform: uppercase;
+  /* Configura la propiedad visual «letter-spacing». */
   letter-spacing: 0.06em;
 }
 
+/* Establece el estilo de «.led». */
 .led {
+  /* Define cuánto espacio horizontal ocupa el elemento. */
   width: 10px;
+  /* Define cuánto espacio vertical ocupa el elemento. */
   height: 10px;
+  /* Dibuja el borde de la superficie. */
   border: 1px solid var(--border);
+  /* Pinta el fondo de este elemento. */
   background: #2A241E;
 }
+/* Establece el estilo de «.led.on-amber». */
 .led.on-amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+/* Establece el estilo de «.led.on-teal». */
 .led.on-teal { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+/* Establece el estilo de «.led.on-red». */
 .led.on-red { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
+/* Establece el estilo de «.role-banner». */
 .role-banner {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: flex;
+  /* Configura la propiedad visual «align-items». */
   align-items: center;
+  /* Separa las filas o columnas del grupo. */
   gap: 8px;
 }
 
+/* Establece el estilo de «button, select, input, textarea». */
 button, select, input, textarea {
+  /* Configura la propiedad visual «font-family». */
   font-family: var(--font-mono);
+  /* Configura la propiedad visual «font-size». */
   font-size: 12px;
+  /* Pinta el fondo de este elemento. */
   background: var(--bg);
+  /* Usa este color para el texto o el dibujo. */
   color: var(--text);
+  /* Dibuja el borde de la superficie. */
   border: 1px solid var(--border);
+  /* Deja espacio entre el borde y el contenido. */
   padding: 5px 8px;
 }
 
+/* Establece el estilo de «button». */
 button {
+  /* Configura la propiedad visual «cursor». */
   cursor: pointer;
+  /* Configura la propiedad visual «text-transform». */
   text-transform: uppercase;
+  /* Configura la propiedad visual «letter-spacing». */
   letter-spacing: 0.05em;
+  /* Pinta el fondo de este elemento. */
   background: var(--panel-alt);
 }
 
+/* Establece el estilo de «button:hover». */
 button:hover {
+  /* Configura la propiedad visual «border-color». */
   border-color: var(--amber);
+  /* Usa este color para el texto o el dibujo. */
   color: var(--amber);
 }
 
+/* Establece el estilo de «button.primary». */
 button.primary {
+  /* Pinta el fondo de este elemento. */
   background: var(--amber);
+  /* Usa este color para el texto o el dibujo. */
   color: #14110F;
+  /* Configura la propiedad visual «border-color». */
   border-color: var(--amber);
+  /* Configura la propiedad visual «font-weight». */
   font-weight: 700;
 }
+/* Establece el estilo de «button.primary:hover». */
 button.primary:hover {
+  /* Pinta el fondo de este elemento. */
   background: #ffc333;
+  /* Usa este color para el texto o el dibujo. */
   color: #14110F;
 }
 
+/* Establece el estilo de «button.teal». */
 button.teal {
+  /* Configura la propiedad visual «border-color». */
   border-color: var(--teal);
+  /* Usa este color para el texto o el dibujo. */
   color: var(--teal);
 }
 
+/* Establece el estilo de «button.danger». */
 button.danger {
+  /* Configura la propiedad visual «border-color». */
   border-color: var(--red);
+  /* Usa este color para el texto o el dibujo. */
   color: var(--red);
 }
 
+/* Establece el estilo de «.layout». */
 .layout {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: grid;
+  /* Configura la propiedad visual «grid-template-columns». */
   grid-template-columns: 350px 1fr;
+  /* Separa las filas o columnas del grupo. */
   gap: 10px;
+  /* Deja espacio entre el borde y el contenido. */
   padding: 10px;
 }
 
+/* Aplica la variante de diseño cuando coincidan las condiciones de pantalla o movimiento. */
 @media (max-width: 1024px) {
+  /* Establece el estilo de «.layout». */
   .layout {
+    /* Configura la propiedad visual «grid-template-columns». */
     grid-template-columns: 1fr;
   }
 }
 
+/* Establece el estilo de «.sidebar, .main». */
 .sidebar, .main {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: flex;
+  /* Configura la propiedad visual «flex-direction». */
   flex-direction: column;
+  /* Separa las filas o columnas del grupo. */
   gap: 10px;
 }
 
+/* Establece el estilo de «.box». */
 .box {
+  /* Pinta el fondo de este elemento. */
   background: var(--panel);
+  /* Dibuja el borde de la superficie. */
   border: 1px solid var(--border);
+  /* Deja espacio entre el borde y el contenido. */
   padding: 10px;
 }
 
+/* Establece el estilo de «.box-title». */
 .box-title {
+  /* Configura la propiedad visual «font-family». */
   font-family: var(--font-head);
+  /* Configura la propiedad visual «font-size». */
   font-size: 14px;
+  /* Configura la propiedad visual «text-transform». */
   text-transform: uppercase;
+  /* Configura la propiedad visual «letter-spacing». */
   letter-spacing: 0.09em;
+  /* Usa este color para el texto o el dibujo. */
   color: var(--amber);
+  /* Configura la propiedad visual «border-bottom». */
   border-bottom: 1px solid var(--border);
+  /* Configura la propiedad visual «padding-bottom». */
   padding-bottom: 4px;
+  /* Configura la propiedad visual «margin-bottom». */
   margin-bottom: 8px;
+  /* Fija la forma en que se distribuyen los elementos. */
   display: flex;
+  /* Configura la propiedad visual «justify-content». */
   justify-content: space-between;
+  /* Configura la propiedad visual «align-items». */
   align-items: center;
 }
 
+/* Establece el estilo de «.grid-2». */
 .grid-2 {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: grid;
+  /* Configura la propiedad visual «grid-template-columns». */
   grid-template-columns: 1fr 1fr;
+  /* Separa las filas o columnas del grupo. */
   gap: 6px;
 }
 
+/* Establece el estilo de «.grid-3». */
 .grid-3 {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: grid;
+  /* Configura la propiedad visual «grid-template-columns». */
   grid-template-columns: repeat(3, 1fr);
+  /* Separa las filas o columnas del grupo. */
   gap: 6px;
 }
 
+/* Establece el estilo de «.field». */
 .field {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: flex;
+  /* Configura la propiedad visual «flex-direction». */
   flex-direction: column;
+  /* Separa las filas o columnas del grupo. */
   gap: 2px;
+  /* Configura la propiedad visual «margin-bottom». */
   margin-bottom: 6px;
 }
 
+/* Establece el estilo de «.field label». */
 .field label {
+  /* Configura la propiedad visual «font-size». */
   font-size: 10px;
+  /* Usa este color para el texto o el dibujo. */
   color: var(--muted);
+  /* Configura la propiedad visual «text-transform». */
   text-transform: uppercase;
+  /* Configura la propiedad visual «letter-spacing». */
   letter-spacing: 0.05em;
 }
 
+/* Establece el estilo de «.scenario-grid». */
 .scenario-grid {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: grid;
+  /* Configura la propiedad visual «grid-template-columns». */
   grid-template-columns: 1fr 1fr;
+  /* Separa las filas o columnas del grupo. */
   gap: 4px;
 }
 
+/* Establece el estilo de «.metrics-grid». */
 .metrics-grid {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: grid;
+  /* Configura la propiedad visual «grid-template-columns». */
   grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  /* Separa las filas o columnas del grupo. */
   gap: 6px;
 }
 
+/* Establece el estilo de «.metric-card». */
 .metric-card {
+  /* Pinta el fondo de este elemento. */
   background: var(--bg);
+  /* Dibuja el borde de la superficie. */
   border: 1px solid var(--border);
+  /* Deja espacio entre el borde y el contenido. */
   padding: 6px 8px;
 }
 
+/* Establece el estilo de «.metric-label». */
 .metric-label {
+  /* Configura la propiedad visual «font-size». */
   font-size: 10px;
+  /* Usa este color para el texto o el dibujo. */
   color: var(--muted);
+  /* Configura la propiedad visual «text-transform». */
   text-transform: uppercase;
 }
 
+/* Establece el estilo de «.metric-val». */
 .metric-val {
+  /* Configura la propiedad visual «font-size». */
   font-size: 15px;
+  /* Usa este color para el texto o el dibujo. */
   color: var(--amber);
+  /* Configura la propiedad visual «font-weight». */
   font-weight: 700;
 }
 
+/* Establece el estilo de «.charts-grid». */
 .charts-grid {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: grid;
+  /* Configura la propiedad visual «grid-template-columns». */
   grid-template-columns: 1fr 1fr;
+  /* Separa las filas o columnas del grupo. */
   gap: 10px;
 }
 
+/* Aplica la variante de diseño cuando coincidan las condiciones de pantalla o movimiento. */
 @media (max-width: 900px) {
+  /* Establece el estilo de «.charts-grid». */
   .charts-grid {
+    /* Configura la propiedad visual «grid-template-columns». */
     grid-template-columns: 1fr;
   }
 }
 
+/* Establece el estilo de «canvas». */
 canvas {
+  /* Define cuánto espacio horizontal ocupa el elemento. */
   width: 100%;
+  /* Define cuánto espacio vertical ocupa el elemento. */
   height: 180px;
+  /* Pinta el fondo de este elemento. */
   background: #0F0D0B;
+  /* Dibuja el borde de la superficie. */
   border: 1px solid var(--border);
+  /* Fija la forma en que se distribuyen los elementos. */
   display: block;
 }
 
+/* Establece el estilo de «.bits-strip». */
 .bits-strip {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: flex;
+  /* Configura la propiedad visual «flex-wrap». */
   flex-wrap: wrap;
+  /* Separa las filas o columnas del grupo. */
   gap: 2px;
+  /* Configura la propiedad visual «max-height». */
   max-height: 90px;
+  /* Configura la propiedad visual «overflow-y». */
   overflow-y: auto;
+  /* Deja espacio entre el borde y el contenido. */
   padding: 4px;
+  /* Pinta el fondo de este elemento. */
   background: var(--bg);
+  /* Dibuja el borde de la superficie. */
   border: 1px solid var(--border);
 }
 
+/* Establece el estilo de «.bit-cell». */
 .bit-cell {
+  /* Define cuánto espacio horizontal ocupa el elemento. */
   width: 14px;
+  /* Define cuánto espacio vertical ocupa el elemento. */
   height: 16px;
+  /* Fija la forma en que se distribuyen los elementos. */
   display: inline-flex;
+  /* Configura la propiedad visual «align-items». */
   align-items: center;
+  /* Configura la propiedad visual «justify-content». */
   justify-content: center;
+  /* Configura la propiedad visual «font-size». */
   font-size: 10px;
+  /* Dibuja el borde de la superficie. */
   border: 1px solid #2A241E;
 }
+/* Establece el estilo de «.bit-ok». */
 .bit-ok { color: var(--teal); }
+/* Establece el estilo de «.bit-err». */
 .bit-err { background: var(--red); color: #14110F; font-weight: 700; }
 
+/* Establece el estilo de «table». */
 table {
+  /* Define cuánto espacio horizontal ocupa el elemento. */
   width: 100%;
+  /* Configura la propiedad visual «border-collapse». */
   border-collapse: collapse;
+  /* Configura la propiedad visual «font-size». */
   font-size: 11px;
 }
 
+/* Establece el estilo de «th, td». */
 th, td {
+  /* Dibuja el borde de la superficie. */
   border: 1px solid var(--border);
+  /* Deja espacio entre el borde y el contenido. */
   padding: 4px 6px;
+  /* Configura la propiedad visual «text-align». */
   text-align: left;
 }
 
+/* Establece el estilo de «th». */
 th {
+  /* Pinta el fondo de este elemento. */
   background: var(--panel-alt);
+  /* Usa este color para el texto o el dibujo. */
   color: var(--amber);
+  /* Configura la propiedad visual «text-transform». */
   text-transform: uppercase;
+  /* Configura la propiedad visual «font-size». */
   font-size: 10px;
 }
 
+/* Establece el estilo de «.status-ok». */
 .status-ok { color: var(--teal); }
+/* Establece el estilo de «.status-err». */
 .status-err { color: var(--red); font-weight: 700; }
+/* Establece el estilo de «.status-warn». */
 .status-warn { color: var(--amber); }
 
+/* Establece el estilo de «.log-box». */
 .log-box {
+  /* Pinta el fondo de este elemento. */
   background: #0F0D0B;
+  /* Dibuja el borde de la superficie. */
   border: 1px solid var(--border);
+  /* Deja espacio entre el borde y el contenido. */
   padding: 6px;
+  /* Define cuánto espacio vertical ocupa el elemento. */
   height: 140px;
+  /* Configura la propiedad visual «overflow-y». */
   overflow-y: auto;
+  /* Configura la propiedad visual «white-space». */
   white-space: pre-wrap;
+  /* Configura la propiedad visual «font-size». */
   font-size: 11px;
 }
 
+/* Establece el estilo de «.alert-err». */
 .alert-err {
+  /* Dibuja el borde de la superficie. */
   border: 1px solid var(--red);
+  /* Pinta el fondo de este elemento. */
   background: #261411;
+  /* Usa este color para el texto o el dibujo. */
   color: var(--text);
+  /* Deja espacio entre el borde y el contenido. */
   padding: 6px 8px;
+  /* Fija la forma en que se distribuyen los elementos. */
   display: none;
 }

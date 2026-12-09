@@ -1,14 +1,27 @@
+# Excluye «.venv/» de los archivos que Git añade automáticamente.
 .venv/
+# Excluye «.vercel/» de los archivos que Git añade automáticamente.
 .vercel/
+# Excluye «node_modules/» de los archivos que Git añade automáticamente.
 node_modules/
+# Excluye «__pycache__/» de los archivos que Git añade automáticamente.
 __pycache__/
+# Excluye «*.pyc» de los archivos que Git añade automáticamente.
 *.pyc
+# Excluye «.pytest_cache/» de los archivos que Git añade automáticamente.
 .pytest_cache/
+# Excluye «graphify-out/» de los archivos que Git añade automáticamente.
 graphify-out/
+# Excluye «.graphify_cache/» de los archivos que Git añade automáticamente.
 .graphify_cache/
+# Excluye «.env*» de los archivos que Git añade automáticamente.
 .env*
+# Excluye «logs/» de los archivos que Git añade automáticamente.
 logs/
+# Excluye «certs/» de los archivos que Git añade automáticamente.
 certs/
 
+# Excluye «.vercel» de los archivos que Git añade automáticamente.
 .vercel
+# Excluye «.env*» de los archivos que Git añade automáticamente.
 .env*

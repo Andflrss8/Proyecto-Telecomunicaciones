@@ -1,206 +1,357 @@
 <!DOCTYPE html>
+<!-- Fija el idioma para el navegador y las herramientas de lectura. -->
 <html lang="es">
+<!-- Agrupa los recursos y metadatos de la página. -->
 <head>
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta charset="UTF-8" />
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Establece el nombre de la pestaña. -->
   <title>TELECOM-LAB // Enlace Ultrasónico FSK + ARQ</title>
+  <!-- Vincula un recurso del documento. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Vincula un recurso del documento. -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Vincula un recurso del documento. -->
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Vincula un recurso del documento. -->
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
+<!-- Contiene la interfaz visible. -->
 <body>
+  <!-- Agrupa la marca y la navegación. -->
   <header class="topbar">
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «brand». -->
     <div class="brand">TELECOM-LAB // ENLACE ULTRASÓNICO FSK-ARQ</div>
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «leds». -->
     <div class="leds">
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «led-item». -->
       <div class="led-item"><span id="led-tx" class="led"></span> TX</div>
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «led-item». -->
       <div class="led-item"><span id="led-sync" class="led on-teal"></span> SYNC</div>
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «led-item». -->
       <div class="led-item"><span id="led-err" class="led"></span> ERR</div>
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «led-item». -->
       <div class="led-item"><span id="led-role" class="led on-amber"></span> <span id="role-label">ROL: EMISOR</span></div>
     </div>
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «role-banner». -->
     <div class="role-banner">
+      <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-swap-role» para encontrar este elemento. -->
       <button id="btn-swap-role" class="teal" title="Intercambiar entre Emisor y Receptor para Half-Duplex">⇄ Cambiar Rol (Emisor/Receptor)</button>
+      <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-mobile-mic» para encontrar este elemento. -->
       <button id="btn-mobile-mic" onclick="toggleMobileBridge()">Conectar Mic/Bocina Móvil</button>
     </div>
   </header>
 
+  <!-- Agrupa esta zona de la interfaz. Aplica el estilo «layout». -->
   <div class="layout">
     <!-- PANEL DE CONTROL -->
     <aside class="sidebar">
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
       <div class="box">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
         <div class="box-title">Mensaje y Ejecución</div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
         <div class="field">
+          <!-- Asocia el texto visible con su control. -->
           <label>Texto a transmitir (UTF-8)</label>
+          <!-- Captura un mensaje que puede ocupar varias líneas. Usa el identificador «msg-input» para encontrar este elemento. -->
           <textarea id="msg-input" rows="2">Hola Telecomunicaciones 2026 🚀</textarea>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «grid-2». -->
         <div class="grid-2" style="margin-bottom:6px;">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Backend de audio</label>
+            <!-- Permite escoger un valor definido por el programa. Usa el identificador «backend-select» para encontrar este elemento. -->
             <select id="backend-select">
+              <!-- Define una opción seleccionable. -->
               <option value="simulado">Canal Simulado</option>
+              <!-- Define una opción seleccionable. -->
               <option value="sounddevice">PC (sounddevice)</option>
+              <!-- Define una opción seleccionable. -->
               <option value="movil">Puente Móvil (WS)</option>
             </select>
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Archivo .txt</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «file-input» para encontrar este elemento. -->
             <input type="file" id="file-input" accept=".txt" />
           </div>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «grid-2». -->
         <div class="grid-2">
+          <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-start» para encontrar este elemento. -->
           <button id="btn-start" class="primary">▶ Iniciar TX</button>
+          <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-repeat» para encontrar este elemento. -->
           <button id="btn-repeat">↻ Repetir último</button>
+          <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-reset» para encontrar este elemento. -->
           <button id="btn-reset" class="danger">■ Reiniciar</button>
+          <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-calibrate» para encontrar este elemento. -->
           <button id="btn-calibrate" class="teal">〰 Calibrar Banda</button>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Usa el identificador «alert-box» para encontrar este elemento. -->
         <div id="alert-box" class="alert-err" style="margin-top:6px;"></div>
       </div>
 
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
       <div class="box">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
         <div class="box-title">Capa de Enlace y Sentido</div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «grid-2». -->
         <div class="grid-2">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Sentido</label>
+            <!-- Permite escoger un valor definido por el programa. Usa el identificador «cfg-direction» para encontrar este elemento. -->
             <select id="cfg-direction" class="cfg-input">
+              <!-- Define una opción seleccionable. -->
               <option value="half_duplex">Half-Duplex (HDX)</option>
+              <!-- Define una opción seleccionable. -->
               <option value="simplex">Simplex (SPX)</option>
+              <!-- Define una opción seleccionable. -->
               <option value="full_duplex">Full-Duplex (FDX)</option>
             </select>
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Modo</label>
+            <!-- Permite escoger un valor definido por el programa. Usa el identificador «cfg-mode» para encontrar este elemento. -->
             <select id="cfg-mode" class="cfg-input">
+              <!-- Define una opción seleccionable. -->
               <option value="serie">Serie (1 tono)</option>
+              <!-- Define una opción seleccionable. -->
               <option value="paralelo">Paralelo (8 tonos)</option>
             </select>
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Sincronización</label>
+            <!-- Permite escoger un valor definido por el programa. Usa el identificador «cfg-sync» para encontrar este elemento. -->
             <select id="cfg-sync" class="cfg-input">
+              <!-- Define una opción seleccionable. -->
               <option value="sincrona">Síncrona</option>
+              <!-- Define una opción seleccionable. -->
               <option value="asincrona">Asíncrona (Start/Stop)</option>
+              <!-- Define una opción seleccionable. -->
               <option value="isocrona">Isócrona</option>
             </select>
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Detección</label>
+            <!-- Permite escoger un valor definido por el programa. Usa el identificador «cfg-det» para encontrar este elemento. -->
             <select id="cfg-det" class="cfg-input">
+              <!-- Define una opción seleccionable. -->
               <option value="crc16">CRC-16</option>
+              <!-- Define una opción seleccionable. -->
               <option value="crc8">CRC-8</option>
+              <!-- Define una opción seleccionable. -->
               <option value="crc32">CRC-32</option>
+              <!-- Define una opción seleccionable. -->
               <option value="vrc_par">VRC (Par)</option>
+              <!-- Define una opción seleccionable. -->
               <option value="vrc_impar">VRC (Impar)</option>
+              <!-- Define una opción seleccionable. -->
               <option value="lrc">LRC</option>
+              <!-- Define una opción seleccionable. -->
               <option value="ninguna">Ninguna</option>
             </select>
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Corrección</label>
+            <!-- Permite escoger un valor definido por el programa. Usa el identificador «cfg-corr» para encontrar este elemento. -->
             <select id="cfg-corr" class="cfg-input">
+              <!-- Define una opción seleccionable. -->
               <option value="stop_and_wait">ARQ Stop-and-Wait</option>
+              <!-- Define una opción seleccionable. -->
               <option value="go_back_n">ARQ Go-Back-N</option>
+              <!-- Define una opción seleccionable. -->
               <option value="selective_repeat">ARQ Rechazo Selectivo</option>
+              <!-- Define una opción seleccionable. -->
               <option value="hamming74">Hamming (7,4)</option>
+              <!-- Define una opción seleccionable. -->
               <option value="hamming84">Hamming (8,4) SECDED</option>
+              <!-- Define una opción seleccionable. -->
               <option value="hamming74_arq">Hamming (7,4) + ARQ</option>
+              <!-- Define una opción seleccionable. -->
               <option value="hamming84_arq">Hamming (8,4) + ARQ</option>
+              <!-- Define una opción seleccionable. -->
               <option value="ninguna">Ninguna</option>
             </select>
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Ventana ARQ (W)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «cfg-window» para encontrar este elemento. -->
             <input id="cfg-window" type="number" min="1" max="15" value="4" class="cfg-input" />
           </div>
         </div>
       </div>
 
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
       <div class="box">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
         <div class="box-title">Señal Física (FSK)</div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «grid-2». -->
         <div class="grid-2">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Banda</label>
+            <!-- Permite escoger un valor definido por el programa. Usa el identificador «cfg-audible» para encontrar este elemento. -->
             <select id="cfg-audible" class="cfg-input">
+              <!-- Define una opción seleccionable. -->
               <option value="false">Ultrasónica (&gt;18 kHz)</option>
+              <!-- Define una opción seleccionable. -->
               <option value="true">Audible respaldo (1-4 kHz)</option>
             </select>
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Baudios (bps)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «cfg-baud» para encontrar este elemento. -->
             <input id="cfg-baud" type="number" step="10" value="50" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Frec 0 (Hz)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «cfg-f0» para encontrar este elemento. -->
             <input id="cfg-f0" type="number" step="100" value="18500" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Frec 1 (Hz)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «cfg-f1» para encontrar este elemento. -->
             <input id="cfg-f1" type="number" step="100" value="19500" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Amplitud (0-1)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «cfg-amp» para encontrar este elemento. -->
             <input id="cfg-amp" type="number" step="0.1" min="0.1" max="1.0" value="0.6" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Tam. Trama (bytes)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «cfg-plen» para encontrar este elemento. -->
             <input id="cfg-plen" type="number" min="1" max="255" value="16" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Timeout (s)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «cfg-timeout» para encontrar este elemento. -->
             <input id="cfg-timeout" type="number" step="0.5" value="2.5" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Máx. Reintentos</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «cfg-retries» para encontrar este elemento. -->
             <input id="cfg-retries" type="number" min="0" max="20" value="4" class="cfg-input" />
           </div>
         </div>
       </div>
 
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
       <div class="box">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
         <div class="box-title">Perturbaciones del Canal</div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
         <div class="field">
+          <!-- Asocia el texto visible con su control. -->
           <label><input type="checkbox" id="p-enabled" class="cfg-input" /> Activar perturbaciones</label>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «grid-2». -->
         <div class="grid-2">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label><input type="checkbox" id="p-gauss" class="cfg-input" /> Ruido SNR (dB)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «p-snr» para encontrar este elemento. -->
             <input id="p-snr" type="number" step="1" value="20" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Atenuación (dB)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «p-att» para encontrar este elemento. -->
             <input id="p-att" type="number" step="1" min="0" value="0" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Recorte (0.1-1.0)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «p-clip» para encontrar este elemento. -->
             <input id="p-clip" type="number" step="0.1" min="0.1" max="1.0" value="1.0" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Pérdida trama (0-1)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «p-loss» para encontrar este elemento. -->
             <input id="p-loss" type="number" step="0.05" min="0" max="1" value="0" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>BER artificial (0-1)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «p-ber» para encontrar este elemento. -->
             <input id="p-ber" type="number" step="0.01" min="0" max="1" value="0" class="cfg-input" />
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
           <div class="field">
+            <!-- Asocia el texto visible con su control. -->
             <label>Desfase reloj (ppm)</label>
+            <!-- Permite editar el valor de entrada. Usa el identificador «p-drift» para encontrar este elemento. -->
             <input id="p-drift" type="number" step="50" value="0" class="cfg-input" />
           </div>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «field». -->
         <div class="field">
+          <!-- Asocia el texto visible con su control. -->
           <label><input type="checkbox" id="p-echo" class="cfg-input" /> Eco / reflexión multicamino</label>
         </div>
       </div>
 
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
       <div class="box">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
         <div class="box-title">Escenarios Rápidos</div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «scenario-grid». -->
         <div class="scenario-grid">
+          <!-- Activa la operación indicada en su etiqueta. -->
           <button onclick="applyScenario('ideal')">Canal Ideal</button>
+          <!-- Activa la operación indicada en su etiqueta. -->
           <button onclick="applyScenario('ruidoso')">Canal Ruidoso</button>
+          <!-- Activa la operación indicada en su etiqueta. -->
           <button onclick="applyScenario('muy_malo')">Canal Muy Malo</button>
+          <!-- Activa la operación indicada en su etiqueta. -->
           <button onclick="applyScenario('romper_crc')">Romper CRC</button>
+          <!-- Activa la operación indicada en su etiqueta. -->
           <button onclick="applyScenario('perder_ack')">Perder ACK</button>
+          <!-- Activa la operación indicada en su etiqueta. -->
           <button onclick="applyScenario('trama_duplicada')">Trama Duplicada</button>
+          <!-- Activa la operación indicada en su etiqueta. -->
           <button onclick="applyScenario('fuera_de_orden')">Fuera de Orden</button>
+          <!-- Activa la operación indicada en su etiqueta. -->
           <button onclick="applyScenario('cortar_mitad')">Cortar a la Mitad</button>
         </div>
       </div>
@@ -210,72 +361,115 @@
     <main class="main">
       <!-- RECEPCIÓN Y MÉTRICAS -->
       <div class="box">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
         <div class="box-title">
+          <!-- Delimita un fragmento dentro de una línea. -->
           <span>Estado y Mensaje Recibido</span>
+          <!-- Agrupa esta zona de la interfaz. -->
           <div>
+            <!-- Activa la operación indicada en su etiqueta. -->
             <button onclick="loadBerSweep()">📊 Curva BER vs SNR</button>
+            <!-- Activa la operación indicada en su etiqueta. -->
             <button onclick="window.location='/api/export/csv'">⬇ CSV</button>
+            <!-- Activa la operación indicada en su etiqueta. -->
             <button onclick="window.location='/api/export/png'">⬇ PNG</button>
           </div>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «grid-2». -->
         <div class="grid-2" style="margin-bottom:8px;">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-card». -->
           <div class="metric-card">
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-label». -->
             <div class="metric-label">Mensaje Recibido (<span id="rx-state">LISTENING</span>)</div>
+            <!-- Agrupa esta zona de la interfaz. Usa el identificador «rx-text» para encontrar este elemento. -->
             <div id="rx-text" style="color:var(--teal); font-size:14px; font-weight:700;">—</div>
           </div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-card». -->
           <div class="metric-card">
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-label». -->
             <div class="metric-label">Estados FSM (Emisor / Receptor)</div>
+            <!-- Agrupa esta zona de la interfaz. Usa el identificador «fsm-states» para encontrar este elemento. -->
             <div id="fsm-states" style="color:var(--amber); font-size:13px;">IDLE / LISTENING</div>
           </div>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Usa el identificador «metrics-grid» para encontrar este elemento. -->
         <div class="metrics-grid" id="metrics-grid">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-card». -->
           <div class="metric-card"><div class="metric-label">BER</div><div class="metric-val" id="m-ber">0.000</div></div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-card». -->
           <div class="metric-card"><div class="metric-label">FER</div><div class="metric-val" id="m-fer">0.000</div></div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-card». -->
           <div class="metric-card"><div class="metric-label">Retransmisiones</div><div class="metric-val" id="m-retx">0</div></div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-card». -->
           <div class="metric-card"><div class="metric-label">Throughput Ef./Teo.</div><div class="metric-val" id="m-bps">0 / 0</div></div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-card». -->
           <div class="metric-card"><div class="metric-label">Eficiencia</div><div class="metric-val" id="m-eff">0%</div></div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-card». -->
           <div class="metric-card"><div class="metric-label">Latencia</div><div class="metric-val" id="m-lat">0 ms</div></div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-card». -->
           <div class="metric-card"><div class="metric-label">SNR Estimada</div><div class="metric-val" id="m-snr">— dB</div></div>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «metric-card». -->
           <div class="metric-card"><div class="metric-label">Atenuación</div><div class="metric-val" id="m-att">0 dB</div></div>
         </div>
       </div>
 
       <!-- GRÁFICAS EN VIVO -->
       <div class="charts-grid">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
         <div class="box">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
           <div class="box-title">Forma de Onda (TX Ámbar vs RX Teal)</div>
+          <!-- Reserva la superficie donde JavaScript dibuja la gráfica. Usa el identificador «cv-wave» para encontrar este elemento. -->
           <canvas id="cv-wave" width="560" height="180"></canvas>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
         <div class="box">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
           <div class="box-title">Espectro FFT (Frecuencias Datos y ACK)</div>
+          <!-- Reserva la superficie donde JavaScript dibuja la gráfica. Usa el identificador «cv-fft» para encontrar este elemento. -->
           <canvas id="cv-fft" width="560" height="180"></canvas>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
         <div class="box">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
           <div class="box-title">Diagrama de Secuencia ARQ y Ventana Deslizante</div>
+          <!-- Reserva la superficie donde JavaScript dibuja la gráfica. Usa el identificador «cv-arq» para encontrar este elemento. -->
           <canvas id="cv-arq" width="560" height="180"></canvas>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
         <div class="box">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
           <div class="box-title">Comparativa BER vs SNR / Calibración</div>
+          <!-- Reserva la superficie donde JavaScript dibuja la gráfica. Usa el identificador «cv-ber» para encontrar este elemento. -->
           <canvas id="cv-ber" width="560" height="180"></canvas>
         </div>
       </div>
 
       <!-- BITS Y EXPLICACIÓN PASO A PASO -->
       <div class="charts-grid">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
         <div class="box">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
           <div class="box-title">Diagrama de Bits (TX vs RX — Rojo = Error)</div>
+          <!-- Agrupa esta zona de la interfaz. Usa el identificador «bits-strip» para encontrar este elemento. -->
           <div id="bits-strip" class="bits-strip"></div>
         </div>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
         <div class="box">
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
           <div class="box-title">Inspector Paso a Paso (VRC / LRC / CRC / Hamming)</div>
+          <!-- Agrupa esta zona de la interfaz. Usa el identificador «step-inspector» para encontrar este elemento. -->
           <div id="step-inspector" class="log-box" style="height:90px;"></div>
         </div>
       </div>
 
       <!-- TABLA DE TRAMAS Y LOG -->
       <div class="box">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
         <div class="box-title">Tabla de Tramas</div>
+        <!-- Agrupa esta zona de la interfaz. -->
         <div style="max-height:180px; overflow-y:auto;">
+          <!-- Organiza los resultados en filas y columnas. -->
           <table>
             <thead>
               <tr>
@@ -283,18 +477,23 @@
                 <th>Check Calc</th><th>Check RX</th><th>Hamming</th><th>Estado</th>
               </tr>
             </thead>
+            <!-- Recibe las filas producidas por el programa. Usa el identificador «frames-tbody» para encontrar este elemento. -->
             <tbody id="frames-tbody"></tbody>
           </table>
         </div>
       </div>
 
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box». -->
       <div class="box">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «box-title». -->
         <div class="box-title">Registro en Vivo del Protocolo</div>
+        <!-- Agrupa esta zona de la interfaz. Usa el identificador «protocol-log» para encontrar este elemento. -->
         <div id="protocol-log" class="log-box"></div>
       </div>
     </main>
   </div>
 
+  <!-- Carga el código que da comportamiento a la interfaz. -->
   <script src="/static/app.js"></script>
 </body>
 </html>

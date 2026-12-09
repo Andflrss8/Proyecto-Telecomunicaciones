@@ -1,121 +1,240 @@
+/* Establece el estilo de «.lab-app». */
 .lab-app { max-width: 1180px; padding-bottom: 48px; }
+/* Establece el estilo de «.lab-app .topbar». */
 .lab-app .topbar { height: 88px; border-bottom: 1px solid var(--line); }
+/* Establece el estilo de «.chat-link». */
 .chat-link { color: var(--muted); font-size: 14px; text-decoration: none; }
+/* Establece el estilo de «.chat-link span». */
 .chat-link span { margin-left: 8px; color: var(--purple); }
+/* Establece el estilo de «.lab-intro». */
 .lab-intro { margin: 38px 0 28px; }
+/* Establece el estilo de «.eyebrow, .nav-caption». */
 .eyebrow, .nav-caption { color: var(--muted); font-size: 12px; margin: 0 0 12px; }
+/* Establece el estilo de «.lab-intro h1». */
 .lab-intro h1 { font: normal 43px/1.15 Georgia, "Times New Roman", serif; letter-spacing: -.8px; margin: 0 0 13px; }
+/* Establece el estilo de «.example-form». */
 .example-form { display: flex; align-items: flex-end; gap: 16px; padding: 20px 24px; background: var(--paper); border: 1px solid #59453b; border-radius: 12px; }
+/* Establece el estilo de «.example-field». */
 .example-field { flex: 1; min-width: 0; }
+/* Establece el estilo de «.example-field label». */
 .example-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+/* Establece el estilo de «.example-field input». */
 .example-field input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid #796052; border-radius: 0; padding: 6px 0; color: var(--ink); font: inherit; font-size: 18px; line-height: 1.4; }
+/* Establece el estilo de «.example-field input:focus». */
 .example-field input:focus { outline: none; border-color: var(--purple); }
+/* Establece el estilo de «#example-size». */
 #example-size { color: var(--muted); white-space: nowrap; font-size: 12px; padding-bottom: 9px; }
+/* Establece el estilo de «.lab-app button». */
 .lab-app button { font: inherit; }
+/* Establece el estilo de «.example-form button, #run-delivery, #next-step». */
 .example-form button, #run-delivery, #next-step { background: #c297ec; color: #2e193e; border-radius: 7px; padding: 12px 17px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+/* Establece el estilo de «.lab-status». */
 .lab-status { color: #f4c8a5; font-size: 13px; margin: 12px 4px 0; }
+/* Establece el estilo de «.lab-layout». */
 .lab-layout { display: grid; grid-template-columns: 225px minmax(0, 1fr); gap: 28px; margin-top: 32px; align-items: start; }
+/* Establece el estilo de «.topic-nav». */
 .topic-nav { min-width: 0; padding-top: 9px; }
+/* Establece el estilo de «.nav-caption». */
 .nav-caption { padding-left: 13px; }
+/* Establece el estilo de «.topic-nav ol». */
 .topic-nav ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
+/* Establece el estilo de «.topic-nav button». */
 .topic-nav button { width: 100%; display: flex; gap: 13px; align-items: center; padding: 14px 12px; background: transparent; border: 1px solid transparent; border-radius: 9px; text-align: left; color: var(--muted); }
+/* Establece el estilo de «.topic-nav button[aria-current="step"]». */
 .topic-nav button[aria-current="step"] { background: #38293c; border-color: #6d4d76; color: #eedafa; }
+/* Establece el estilo de «.topic-number». */
 .topic-number { font: 15px/1.2 Georgia, serif; opacity: .7; }
+/* Establece el estilo de «.topic-nav button>span:last-child». */
 .topic-nav button>span:last-child { font-size: 15px; }
+/* Establece el estilo de «.topic-nav small». */
 .topic-nav small { display: block; margin-top: 5px; font-size: 11px; color: var(--muted); line-height: 1.4; }
+/* Establece el estilo de «.lesson». */
 .lesson { min-width: 0; background: var(--paper); border: 1px solid #59453b; border-radius: 14px; overflow: hidden; }
+/* Establece el estilo de «.lesson-step». */
 .lesson-step { padding: 30px 32px 25px; }
+/* Establece el estilo de «.course-ref». */
 .course-ref { font-size: 12px; color: #c8acd9; margin: 0 0 14px; line-height: 1.5; }
+/* Establece el estilo de «.lesson h2». */
 .lesson h2 { font: normal 29px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 14px; letter-spacing: -.4px; }
+/* Establece el estilo de «.lesson-lead». */
 .lesson-lead { font-size: 15px; line-height: 1.7; color: #cbbba9; margin: 0 0 28px; max-width: 660px; }
+/* Establece el estilo de «.lesson strong». */
 .lesson strong { font-weight: 600; color: var(--ink); }
+/* Establece el estilo de «.system-path». */
 .system-path { display: flex; gap: 12px; align-items: center; margin: 26px 0; }
+/* Establece el estilo de «.system-path>div». */
 .system-path>div { flex: 1; min-width: 0; padding: 16px 10px; border: 1px solid #665044; border-radius: 8px; text-align: center; }
+/* Establece el estilo de «.path-label». */
 .path-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 9px; }
+/* Establece el estilo de «.system-path strong, .air-path strong». */
 .system-path strong, .air-path strong { font-size: 16px; display: block; }
+/* Establece el estilo de «.system-path>div>span:last-child». */
 .system-path>div>span:last-child { display: block; color: #c9b1d8; margin-top: 10px; font-size: 13px; overflow-wrap: anywhere; }
+/* Establece el estilo de «.system-path .path-medium». */
 .system-path .path-medium { border-style: dashed; }
+/* Establece el estilo de «.path-arrow». */
 .path-arrow { color: #ab8abb; font-size: 18px; flex-shrink: 0; }
+/* Establece el estilo de «.definitions». */
 .definitions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 26px 0 30px; }
+/* Establece el estilo de «.definitions dt». */
 .definitions dt { font-size: 14px; margin-bottom: 7px; color: var(--ink); font-weight: 600; }
+/* Establece el estilo de «.definitions dd». */
 .definitions dd { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+/* Establece el estilo de «.speaking-cue». */
 .speaking-cue { border-left: 2px solid #9e74bb; padding: 3px 0 3px 16px; margin-top: 28px; }
+/* Establece el estilo de «.speaking-cue>span». */
 .speaking-cue>span { font-size: 11px; color: #c4a7d6; }
+/* Establece el estilo de «.speaking-cue p». */
 .speaking-cue p { font-size: 14px; line-height: 1.75; margin: 7px 0 0; color: #e0cbe8; }
+/* Establece el estilo de «.air-path». */
 .air-path { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 28px 0; margin: 20px 0; }
+/* Establece el estilo de «.air-path>div». */
 .air-path>div { text-align: center; }
+/* Establece el estilo de «.air-waves». */
 .air-waves { display: flex; gap: 14px; align-items: center; height: 78px; padding: 0 10px; }
+/* Establece el estilo de «.air-waves i». */
 .air-waves i { border: 1px solid #b288ca; border-left: 0; border-top: 0; border-bottom: 0; border-radius: 50%; display: block; width: 12px; height: 30px; transform: rotate(0deg); }
+/* Establece el estilo de «.air-waves i:nth-child(2)». */
 .air-waves i:nth-child(2) { height: 50px; opacity: .75; }
+/* Establece el estilo de «.air-waves i:nth-child(3)». */
 .air-waves i:nth-child(3) { height: 70px; opacity: .5; }
+/* Establece el estilo de «.plain-explanation». */
 .plain-explanation { font-size: 15px; line-height: 1.75; color: #cbbba9; }
+/* Establece el estilo de «.small-note». */
 .small-note { font-size: 12px; line-height: 1.8; color: var(--muted); margin: 18px 0 0; }
+/* Establece el estilo de «.tone-key». */
 .tone-key { display: flex; gap: 28px; flex-wrap: wrap; margin: 20px 0 14px; }
+/* Establece el estilo de «.tone-key>span». */
 .tone-key>span { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #cbbba9; }
+/* Establece el estilo de «.tone-key b». */
 .tone-key b { font: normal 20px Georgia, serif; color: #c7a1e0; }
+/* Establece el estilo de «.tone-key>span:last-child b». */
 .tone-key>span:last-child b { color: #dec9a7; }
+/* Establece el estilo de «.frequency-chart». */
 .frequency-chart { background: #241b16; border: 1px solid var(--line); border-radius: 9px; padding: 12px; }
+/* Establece el estilo de «.frequency-chart svg». */
 .frequency-chart svg { display: block; width: 100%; height: auto; }
+/* Establece el estilo de «.bit-caption». */
 .bit-caption { color: #d8c4e6; font: 13px/1.8 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; margin: 14px 0 0; }
+/* Establece el estilo de «.scenario-buttons». */
 .scenario-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+/* Establece el estilo de «.scenario-buttons button». */
 .scenario-buttons button { padding: 10px 13px; border: 1px solid #6b5549; border-radius: 6px; color: var(--muted); background: transparent; font-size: 12px; }
+/* Establece el estilo de «.scenario-buttons button[aria-pressed="true"]». */
 .scenario-buttons button[aria-pressed="true"] { border-color: #a27cba; color: #e7cbf5; background: #38293c; }
+/* Establece el estilo de «.integrity-result». */
 .integrity-result { padding: 22px; border: 1px solid #796052; border-radius: 9px; min-height: 135px; }
+/* Establece el estilo de «.result-label». */
 .result-label { color: #c9b0dd; font-size: 12px; }
+/* Establece el estilo de «.integrity-result h3». */
 .integrity-result h3 { margin: 9px 0; font-size: 18px; font-weight: 500; }
+/* Establece el estilo de «.integrity-result p». */
 .integrity-result p { font-size: 13px; line-height: 1.65; color: var(--muted); margin: 0; }
+/* Establece el estilo de «.integrity-result[data-state="rejected"]». */
 .integrity-result[data-state="rejected"] { border-color: #a47b60; }
+/* Establece el estilo de «.integrity-result[data-state="rejected"] .result-label». */
 .integrity-result[data-state="rejected"] .result-label { color: #efc09b; }
+/* Establece el estilo de «.delivery-controls». */
 .delivery-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0; }
+/* Establece el estilo de «.delivery-controls label». */
 .delivery-controls label { font-size: 12px; color: var(--muted); }
+/* Establece el estilo de «.delivery-controls select». */
 .delivery-controls select { flex: 1; min-width: 150px; color: var(--ink); background: var(--bg); border: 1px solid #796052; border-radius: 6px; padding: 10px; font-size: 13px; }
+/* Establece el estilo de «.delivery-controls select:focus». */
 .delivery-controls select:focus { outline: none; box-shadow: none; border-color: #a48c7b; }
+/* Establece el estilo de «.delivery-events». */
 .delivery-events { list-style: none; padding: 0; margin: 0; max-height: 245px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #664956 transparent; }
+/* Establece el estilo de «.delivery-events li». */
 .delivery-events li { padding: 9px 10px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: #d2c3b3; }
+/* Establece el estilo de «.delivery-events li[data-type="ack"]». */
 .delivery-events li[data-type="ack"] { color: #c7a7dc; padding-left: 30px; }
+/* Establece el estilo de «.delivery-events li[data-type="loss"], .delivery-events li[data-type="retry"]». */
 .delivery-events li[data-type="loss"], .delivery-events li[data-type="retry"] { color: #e8b994; }
+/* Establece el estilo de «.delivery-events .event-placeholder». */
 .delivery-events .event-placeholder { padding: 25px 0; color: var(--muted); }
+/* Establece el estilo de «.delivery-result». */
 .delivery-result { font-size: 14px; line-height: 1.7; color: #e0cbe8; margin-bottom: 0; overflow-wrap: anywhere; }
+/* Establece el estilo de «.lesson-navigation». */
 .lesson-navigation { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 32px; border-top: 1px solid var(--line); }
+/* Establece el estilo de «#previous-step». */
 #previous-step { background: transparent; color: var(--muted); font-size: 13px; padding: 10px 0; }
+/* Establece el estilo de «#step-count». */
 #step-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+/* Aplica la variante de diseño cuando coincidan las condiciones de pantalla o movimiento. */
 @media (max-width: 760px) {
+  /* Establece el estilo de «.lab-intro». */
   .lab-intro { margin-top: 28px; }
+  /* Establece el estilo de «.lab-intro h1». */
   .lab-intro h1 { font-size: 35px; }
+  /* Establece el estilo de «.lab-layout». */
   .lab-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 22px; }
+  /* Establece el estilo de «.nav-caption». */
   .nav-caption { display: none; }
+  /* Establece el estilo de «.topic-nav». */
   .topic-nav { padding: 0; }
+  /* Establece el estilo de «.topic-nav ol». */
   .topic-nav ol { display: flex; overflow-x: auto; gap: 6px; padding: 3px 0 10px; scrollbar-width: thin; }
+  /* Establece el estilo de «.topic-nav li». */
   .topic-nav li { flex-shrink: 0; }
+  /* Establece el estilo de «.topic-nav button». */
   .topic-nav button { padding: 10px 12px; gap: 9px; }
+  /* Establece el estilo de «.topic-nav small». */
   .topic-nav small { display: none; }
+  /* Establece el estilo de «.lesson-step». */
   .lesson-step { padding: 25px 22px; }
+  /* Establece el estilo de «.lesson h2». */
   .lesson h2 { font-size: 27px; }
+  /* Establece el estilo de «.lesson-navigation». */
   .lesson-navigation { padding: 16px 22px; }
+  /* Establece el estilo de «.example-form». */
   .example-form { padding: 16px; flex-wrap: wrap; align-items: center; gap: 12px; }
+  /* Establece el estilo de «.example-field». */
   .example-field { flex-basis: calc(100% - 120px); }
+  /* Establece el estilo de «.example-field input». */
   .example-field input { font-size: 17px; }
+  /* Establece el estilo de «#example-size». */
   #example-size { padding: 16px 0 0; }
+  /* Establece el estilo de «.example-form button». */
   .example-form button { width: 100%; }
 }
+/* Aplica la variante de diseño cuando coincidan las condiciones de pantalla o movimiento. */
 @media (max-width: 430px) {
+  /* Establece el estilo de «.lab-app». */
   .lab-app { padding-left: 16px; padding-right: 16px; }
+  /* Establece el estilo de «.lab-app .topbar». */
   .lab-app .topbar { height: 74px; }
+  /* Establece el estilo de «.brand». */
   .brand { font-size: 20px; gap: 7px; }
+  /* Establece el estilo de «.brand-mark». */
   .brand-mark { width: 27px; height: 27px; }
+  /* Establece el estilo de «.chat-link». */
   .chat-link { font-size: 12px; }
+  /* Establece el estilo de «.lesson-step». */
   .lesson-step { padding: 24px 18px; }
+  /* Establece el estilo de «.lesson-navigation». */
   .lesson-navigation { padding: 16px 18px; gap: 10px; }
+  /* Establece el estilo de «.lesson-lead». */
   .lesson-lead { font-size: 14px; }
+  /* Establece el estilo de «.system-path». */
   .system-path { gap: 7px; }
+  /* Establece el estilo de «.system-path>div». */
   .system-path>div { padding: 13px 5px; }
+  /* Establece el estilo de «.system-path strong». */
   .system-path strong { font-size: 12px; }
+  /* Establece el estilo de «.system-path>div>span:last-child». */
   .system-path>div>span:last-child { font-size: 11px; }
+  /* Establece el estilo de «.path-arrow». */
   .path-arrow { font-size: 13px; }
+  /* Establece el estilo de «.definitions». */
   .definitions { grid-template-columns: 1fr; gap: 15px; }
+  /* Establece el estilo de «.air-path». */
   .air-path { gap: 12px; }
+  /* Establece el estilo de «.air-path strong». */
   .air-path strong { font-size: 14px; }
+  /* Establece el estilo de «.air-waves». */
   .air-waves { gap: 7px; padding: 0; }
+  /* Establece el estilo de «.air-waves i». */
   .air-waves i { width: 8px; }
+  /* Establece el estilo de «#run-delivery». */
   #run-delivery { width: 100%; }
 }

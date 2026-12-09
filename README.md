@@ -3,6 +3,41 @@
 La pantalla principal (`/`, también disponible en `/mobile`) es un **chat por sonido**.
 El laboratorio (`/lab`) ofrece un recorrido de cinco temas para la exposición.
 
+### Por dónde empezar a leer el código
+
+1. [main.py](main.py) arranca el servidor local. En Vercel, el punto de entrada es
+   [asgi.py](asgi.py). Ambos crean la aplicación de [app/server.py](app/server.py),
+   que publica las páginas y aloja la simulación original de Python.
+2. [mobile.html](app/static/mobile.html) define el chat. Al pulsar **Enviar**,
+   [chat.js](app/static/chat.js) toma el texto y llama a
+   [acoustic-link.js](app/static/acoustic-link.js). El enlace divide el texto UTF-8
+   en bloques, espera confirmaciones y reintenta los bloques sin respuesta.
+3. [acoustic.js](app/static/acoustic.js) convierte cada bloque en tonos FSK y
+   vuelve a separar los tonos captados. Aplica Hamming para recuperar errores
+   pequeños y compara el CRC antes de entregar una trama al enlace.
+   [microphone-worklet.js](app/static/microphone-worklet.js) copia las muestras del
+   micrófono al hilo de la página con la salida de audio silenciada.
+4. [lab.html](app/static/lab.html) y [lab.js](app/static/lab.js) presentan los
+   ejemplos. [lab-demo.js](app/static/lab-demo.js) usa el mismo módem y protocolo
+   que el chat y pasa las muestras directamente entre dos receptores simulados.
+5. [phy/](phy/) contiene la señal y las perturbaciones del simulador de Python.
+   [link/](link/) contiene sus tramas, comprobaciones y reintentos.
+   [audio/](audio/) reúne los adaptadores de captura y reproducción.
+   [viz/](viz/) prepara los resultados para exportar. [android_app/](android_app/)
+   contiene la vista Android anterior.
+
+Los archivos JSON se explican aquí porque su formato no admite comentarios:
+
+| Archivo | Qué configura |
+| --- | --- |
+| [vercel.json](vercel.json) | `$schema` permite validar el formato. `framework` indica FastAPI. `functions.asgi.py.maxDuration` fija un máximo de 60 segundos para esa función. |
+| [Manifest web](app/static/manifest.json) | `name`, `short_name` y `description` describen la app. `start_url` abre el chat. `display` y `orientation` controlan la presentación instalada. `background_color` y `theme_color` dan los colores de la ventana. Cada entrada de `icons` indica la ruta, las dimensiones y el formato de la imagen. |
+| [Manifest de la vista Android anterior](android_app/app/src/main/assets/www/manifest.json) | Define la identidad, entrada, modo de ventana, colores e iconos de la página que acompaña a la versión Android anterior. |
+
+[`.python-version`](.python-version) indica la versión de Python pedida por el
+proyecto. El código de las pruebas está en [tests/](tests/) y cubre tanto el
+protocolo del chat como la API, el laboratorio y el simulador original.
+
 Publicado en **https://astracomms.vercel.app** con Python 3.14 y el punto de
 entrada `asgi:app`. Vercel instala las dependencias de `pyproject.toml`.
 Para actualizar el despliegue desde esta carpeta vinculada:

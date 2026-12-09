@@ -1,181 +1,342 @@
+/* Declara los colores y medidas que reutiliza la hoja de estilos. */
 :root {
+  /* Configura la propiedad visual «color-scheme». */
   color-scheme: dark;
+  /* Configura la propiedad visual «--bg». */
   --bg: #241b16;
+  /* Configura la propiedad visual «--paper». */
   --paper: #2b211c;
+  /* Configura la propiedad visual «--ink». */
   --ink: #eee0ce;
+  /* Configura la propiedad visual «--muted». */
   --muted: #b09b89;
+  /* Configura la propiedad visual «--purple». */
   --purple: #c094ef;
+  /* Configura la propiedad visual «--line». */
   --line: #4b3930;
+  /* Configura la propiedad visual «--soft». */
   --soft: #38293c;
 }
+/* Establece el estilo de «*». */
 * { box-sizing: border-box; }
+/* Establece el estilo de «body». */
 body {
+  /* Separa este elemento de los demás por fuera del borde. */
   margin: 0;
+  /* Configura la propiedad visual «min-height». */
   min-height: 100dvh;
+  /* Usa este color para el texto o el dibujo. */
   color: var(--ink);
+  /* Pinta el fondo de este elemento. */
   background: radial-gradient(ellipse at 50% 30%, #40294055, transparent 48%), var(--bg);
+  /* Configura la propiedad visual «font-family». */
   font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  /* Configura la propiedad visual «-webkit-font-smoothing». */
   -webkit-font-smoothing: antialiased;
 }
+/* Establece el estilo de «button, textarea, select». */
 button, textarea, select { font: inherit; }
+/* Establece el estilo de «button, a, summary». */
 button, a, summary { -webkit-tap-highlight-color: transparent; }
+/* Establece el estilo de «button, summary». */
 button, summary { cursor: pointer; }
+/* Establece el estilo de «button». */
 button { border: 0; }
+/* Establece el estilo de «a». */
 a { color: var(--purple); }
+/* Establece el estilo de «button:disabled». */
 button:disabled { opacity: .45; cursor: default; }
+/* Establece el estilo de «button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible, select:focus-visible». */
 button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible, select:focus-visible {
+  /* Configura la propiedad visual «outline». */
   outline: 2px solid var(--purple);
+  /* Configura la propiedad visual «outline-offset». */
   outline-offset: 5px;
 }
+/* Establece el estilo de «.app». */
 .app { max-width: 780px; margin: auto; padding: 0 32px 36px; }
+/* Establece el estilo de «.topbar». */
 .topbar { height: 88px; display: flex; align-items: center; justify-content: space-between; }
+/* Establece el estilo de «.brand». */
 .brand {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: flex; gap: 11px; align-items: center;
+  /* Configura la propiedad visual «text-decoration». */
   text-decoration: none; color: var(--ink);
+  /* Fija la tipografía y sus medidas. */
   font: 23px Georgia, "Times New Roman", serif; letter-spacing: -.5px;
 }
+/* Establece el estilo de «.brand-mark». */
 .brand-mark { width: 31px; height: 31px; color: var(--purple); flex-shrink: 0; }
+/* Establece el estilo de «.settings». */
 .settings { position: relative; font-size: 12px; z-index: 2; }
+/* Establece el estilo de «.settings summary». */
 .settings summary { list-style: none; display: flex; align-items: center; gap: 18px; padding: 12px 0 12px 15px; color: var(--muted); }
+/* Establece el estilo de «.settings summary::-webkit-details-marker». */
 .settings summary::-webkit-details-marker { display: none; }
+/* Establece el estilo de «.settings-panel». */
 .settings-panel {
+  /* Establece el sistema de coordenadas para posicionar el elemento. */
   position: absolute; right: 0; top: 45px; width: 325px; padding: 24px;
+  /* Configura la propiedad visual «max-height». */
   max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
+  /* Pinta el fondo de este elemento. */
   background: #30231e; border: 1px solid var(--line); border-radius: 14px;
+  /* Configura la propiedad visual «box-shadow». */
   box-shadow: 0 20px 60px #10091188;
 }
+/* Establece el estilo de «.settings h2». */
 .settings h2 { font-size: 16px; line-height: 1.4; margin: 0 0 20px; font-weight: 550; }
+/* Establece el estilo de «.settings label». */
 .settings label { display: block; font-size: 12px; font-weight: 600; margin: 14px 0 7px; }
+/* Establece el estilo de «.settings select». */
 .settings select {
+  /* Define cuánto espacio horizontal ocupa el elemento. */
   width: 100%; padding: 11px 36px 11px 12px; border: 1px solid #61463f;
+  /* Pinta el fondo de este elemento. */
   background: var(--bg); border-radius: 7px; color: var(--ink);
+  /* Configura la propiedad visual «-webkit-appearance». */
   -webkit-appearance: none; appearance: none;
+  /* Configura la propiedad visual «background-image». */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23b09b89' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* Configura la propiedad visual «background-position». */
   background-position: right 12px center;
+  /* Configura la propiedad visual «background-repeat». */
   background-repeat: no-repeat;
+  /* Configura la propiedad visual «background-size». */
   background-size: 12px 8px;
 }
+/* Establece el estilo de «.settings select:focus». */
 .settings select:focus { outline: none; box-shadow: none; border-color: #a48c7b; }
+/* Establece el estilo de «.settings p». */
 .settings p { font-size: 12px; line-height: 1.65; color: var(--muted); }
+/* Establece el estilo de «.settings a». */
 .settings a { display: block; margin-top: 20px; font-size: 12px; font-weight: 600; }
+/* Establece el estilo de «.calibration-actions». */
 .calibration-actions { display: flex; gap: 8px; margin-top: 18px; }
+/* Establece el estilo de «.calibration-actions button». */
 .calibration-actions button { flex: 1; padding: 11px 8px; border: 1px solid #796052; border-radius: 7px; background: #38293c; color: var(--ink); font-size: 11px; }
+/* Establece el estilo de «.eye-stage». */
 .eye-stage { height: 242px; display: grid; place-items: center; }
+/* Establece el estilo de «.arcane-eye». */
 .arcane-eye { width: 330px; max-width: 100%; }
+/* Establece el estilo de «.arcane-eye svg». */
 .arcane-eye svg { display: block; width: 100%; overflow: visible; }
+/* Establece el estilo de «.eye-halo». */
 .eye-halo { transform-origin: 200px 120px; animation: aura-breathe 6s ease-in-out infinite; }
+/* Establece el estilo de «.eye-open». */
 .eye-open {
+  /* Configura la propiedad visual «transform-origin». */
   transform-origin: 200px 120px;
+  /* Suaviza el cambio visual entre estados. */
   transition: transform .3s ease, opacity .22s ease;
+  /* Configura la propiedad visual «filter». */
   filter: drop-shadow(0 0 5px #a761de44);
 }
+/* Establece el estilo de «.eye-gaze». */
 .eye-gaze {
+  /* Configura la propiedad visual «transform-origin». */
   transform-origin: 200px 120px;
+  /* Mueve o cambia la forma del elemento sin desplazar los elementos vecinos. */
   transform: translate(var(--gaze-x, 0px), var(--gaze-y, 0px)) matrix(var(--gaze-a, 1), 0, var(--gaze-c, 0), var(--gaze-d, 1), 0, 0);
+  /* Suaviza el cambio visual entre estados. */
   transition: transform .48s cubic-bezier(.25, .6, .3, 1);
 }
+/* Establece el estilo de «.eye-pupil». */
 .eye-pupil { filter: drop-shadow(0 0 5px #c47aff88); }
+/* Establece el estilo de «.eye-specular». */
 .eye-specular {
+  /* Mueve o cambia la forma del elemento sin desplazar los elementos vecinos. */
   transform: translate(calc(var(--gaze-x, 0px) * .65), calc(var(--gaze-y, 0px) * .75));
+  /* Suaviza el cambio visual entre estados. */
   transition: transform .48s cubic-bezier(.25, .6, .3, 1);
 }
+/* Establece el estilo de «.eye-closed». */
 .eye-closed { opacity: 0; transition: opacity .22s ease; filter: drop-shadow(0 0 5px #ce90ff66); }
+/* Establece el estilo de «.arcane-eye.is-sending .eye-open». */
 .arcane-eye.is-sending .eye-open { transform: scaleY(.025); opacity: 0; }
+/* Establece el estilo de «.arcane-eye.is-sending .eye-closed». */
 .arcane-eye.is-sending .eye-closed { opacity: 1; }
+/* Establece el estilo de «.arcane-eye.is-sending .eye-halo». */
 .arcane-eye.is-sending .eye-halo { animation: emission-pulse 1.2s ease-out infinite; }
+/* Establece el estilo de «.conversation». */
 .conversation {
+  /* Pinta el fondo de este elemento. */
   background: var(--paper);
+  /* Dibuja el borde de la superficie. */
   border: 1px solid #59453b;
+  /* Configura la propiedad visual «border-radius». */
   border-radius: 16px;
+  /* Configura la propiedad visual «overflow». */
   overflow: hidden;
 }
+/* Establece el estilo de «.messages». */
 .messages {
+  /* Define cuánto espacio vertical ocupa el elemento. */
   height: 230px; min-height: 170px; overflow-y: auto; overscroll-behavior: contain;
+  /* Deja espacio entre el borde y el contenido. */
   padding: 24px; display: flex; flex-direction: column; gap: 15px; scroll-behavior: smooth;
+  /* Configura la propiedad visual «scrollbar-width». */
   scrollbar-width: thin; scrollbar-color: #664956 transparent;
 }
+/* Establece el estilo de «.empty-state». */
 .empty-state { margin: auto; text-align: center; padding: 24px 8px; }
+/* Establece el estilo de «.empty-state h3». */
 .empty-state h3 {
+  /* Fija la tipografía y sus medidas. */
   font: normal 23px/1.35 Georgia, "Times New Roman", serif;
+  /* Usa este color para el texto o el dibujo. */
   color: #e0c4ea; margin: 0 0 13px; letter-spacing: -.4px;
 }
+/* Establece el estilo de «.empty-state p». */
 .empty-state p { font-size: 12px; line-height: 1.8; color: var(--muted); margin: 0; }
+/* Establece el estilo de «.message». */
 .message { max-width: 85%; align-self: flex-start; }
+/* Establece el estilo de «.message.sent». */
 .message.sent { align-self: flex-end; }
+/* Establece el estilo de «.bubble». */
 .bubble {
+  /* Separa este elemento de los demás por fuera del borde. */
   margin: 0; padding: 11px 15px; background: #493442; border: 1px solid #65465c;
+  /* Configura la propiedad visual «border-radius». */
   border-radius: 13px 13px 13px 3px; font-size: 14px; line-height: 1.55;
+  /* Configura la propiedad visual «overflow-wrap». */
   overflow-wrap: anywhere; white-space: pre-wrap;
 }
+/* Establece el estilo de «.sent .bubble». */
 .sent .bubble { background: #63407d; border-color: #8d61a7; color: #f4e6ff; border-radius: 13px 13px 3px 13px; }
+/* Establece el estilo de «.message-meta». */
 .message-meta { font-size: 10px; color: var(--muted); margin: 5px 2px 0; }
+/* Establece el estilo de «.sent .message-meta». */
 .sent .message-meta { text-align: right; }
+/* Establece el estilo de «.message.failed .message-meta». */
 .message.failed .message-meta { color: #efb393; }
+/* Establece el estilo de «.composer». */
 .composer {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 14px;
+  /* Deja espacio entre el borde y el contenido. */
   padding: 16px 20px 14px; border-top: 1px solid #5c423d; background: #21181244;
 }
+/* Establece el estilo de «.composer textarea». */
 .composer textarea {
+  /* Define cuánto espacio horizontal ocupa el elemento. */
   width: 100%; min-width: 0; resize: none; border: 0; background: transparent; color: var(--ink);
+  /* Deja espacio entre el borde y el contenido. */
   padding: 12px 4px; line-height: 1.4; height: 48px; max-height: 110px; min-height: 48px; font-size: 13px;
+  /* Configura la propiedad visual «-webkit-appearance». */
   -webkit-appearance: none; appearance: none; overflow-y: hidden; box-shadow: none;
+  /* Configura la propiedad visual «scrollbar-width». */
   scrollbar-width: thin; scrollbar-color: #664956 transparent;
 }
+/* Establece el estilo de «.composer textarea::placeholder». */
 .composer textarea::placeholder { color: #ae9482; }
+/* Establece el estilo de «.composer textarea:focus-visible». */
 .composer textarea:focus-visible { outline: none; }
+/* Establece el estilo de «.composer:has(textarea:focus-visible)». */
 .composer:has(textarea:focus-visible) { border-top-color: #a48c7b; }
+/* Establece el estilo de «.composer button». */
 .composer button {
+  /* Pinta el fondo de este elemento. */
   background: #c297ec; color: #2e193e; border-radius: 8px; height: 48px; min-width: 96px;
+  /* Fija la forma en que se distribuyen los elementos. */
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
+  /* Deja espacio entre el borde y el contenido. */
   padding: 0 20px; font-size: 12px; font-weight: 700;
+  /* Configura la propiedad visual «box-shadow». */
   box-shadow: 0 0 20px #bb7df211; transition: background .2s ease, box-shadow .2s ease;
 }
+/* Establece el estilo de «.composer button:hover:not(:disabled)». */
 .composer button:hover:not(:disabled) { background: #d4acf7; box-shadow: 0 0 24px #bb7df233; }
+/* Establece el estilo de «.composer button>span». */
 .composer button>span { font-size: 17px; }
+/* Establece el estilo de «.composer-hint». */
 .composer-hint {
+  /* Fija la forma en que se distribuyen los elementos. */
   display: flex; justify-content: space-between; gap: 12px; grid-column: 1/-1;
+  /* Define cuánto espacio horizontal ocupa el elemento. */
   width: 100%; font-size: 10px; line-height: 1.5; color: var(--muted); margin-top: 10px;
 }
+/* Establece el estilo de «.channel-meta». */
 .channel-meta { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px; }
+/* Establece el estilo de «.byte-count». */
 .byte-count { color: var(--muted); font-size: 11px; white-space: nowrap; }
+/* Establece el estilo de «.byte-count.over-limit». */
 .byte-count.over-limit { color: #f5ac9c; }
+/* Establece el estilo de «.notice». */
 .notice { font-size: 12px; line-height: 1.6; margin: 0 20px 12px; padding: 11px 13px; background: #59372d; border-radius: 8px; color: #f4c8a5; }
+/* Establece el estilo de «.channel-controls». */
 .channel-controls { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 21px 4px; }
+/* Establece el estilo de «.listen-control». */
 .listen-control { display: flex; gap: 12px; align-items: center; }
+/* Establece el estilo de «.listen-control>div». */
 .listen-control>div { display: flex; align-items: baseline; gap: 10px; }
+/* Establece el estilo de «.control-label». */
 .control-label { font-size: 12px; color: #e0cbb7; }
+/* Establece el estilo de «.listen-switch». */
 .listen-switch {
+  /* Establece el sistema de coordenadas para posicionar el elemento. */
   position: relative; flex-shrink: 0; width: 42px; height: 24px; padding: 3px;
+  /* Dibuja el borde de la superficie. */
   border: 1px solid #796052; border-radius: 20px; background: #46362b;
+  /* Suaviza el cambio visual entre estados. */
   transition: background .2s ease, box-shadow .2s ease;
 }
+/* Establece el estilo de «.listen-switch span». */
 .listen-switch span { display: block; width: 16px; height: 16px; border-radius: 50%; background: #c6b19a; transition: transform .2s ease, background .2s ease; }
+/* Establece el estilo de «.listen-switch[aria-checked="true"]». */
 .listen-switch[aria-checked="true"] { background: #9460bf; border-color: #c492e8; box-shadow: 0 0 15px #bb77ed22; }
+/* Establece el estilo de «.listen-switch[aria-checked="true"] span». */
 .listen-switch[aria-checked="true"] span { transform: translateX(18px); background: #f4e3ff; }
+/* Establece el estilo de «.channel-tag». */
 .channel-tag { font-size: 12px; color: var(--muted); }
+/* Establece el estilo de «.sr-only». */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+/* Establece el estilo de «[hidden]». */
 [hidden] { display: none !important; }
+/* Define cómo cambia el elemento en el transcurso de la animación. */
 @keyframes aura-breathe { 0%,100% { opacity: .6; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+/* Define cómo cambia el elemento en el transcurso de la animación. */
 @keyframes emission-pulse { 0% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.4); } }
+/* Aplica la variante de diseño cuando coincidan las condiciones de pantalla o movimiento. */
 @media (max-width: 580px) {
+  /* Establece el estilo de «.app». */
   .app { padding: 0 20px 24px; }
+  /* Establece el estilo de «.topbar». */
   .topbar { height: 72px; }
+  /* Establece el estilo de «.brand». */
   .brand { font-size: 22px; }
+  /* Establece el estilo de «.eye-stage». */
   .eye-stage { height: 196px; }
+  /* Establece el estilo de «.arcane-eye». */
   .arcane-eye { width: 285px; }
+  /* Establece el estilo de «.settings-panel». */
   .settings-panel { width: min(325px, calc(100vw - 40px)); }
+  /* Establece el estilo de «.messages». */
   .messages { height: clamp(185px, 27dvh, 235px); min-height: 170px; padding: 18px 15px; }
+  /* Establece el estilo de «.empty-state». */
   .empty-state { padding: 16px 4px; }
+  /* Establece el estilo de «.empty-state h3». */
   .empty-state h3 { font-size: 22px; max-width: 240px; margin-left: auto; margin-right: auto; }
+  /* Establece el estilo de «.empty-state p». */
   .empty-state p { font-size: 11px; }
+  /* Establece el estilo de «.composer». */
   .composer { padding: 12px 13px; column-gap: 9px; }
+  /* Establece el estilo de «.composer textarea». */
   .composer textarea { font-size: 16px; padding-left: 2px; }
+  /* Establece el estilo de «.composer button». */
   .composer button { min-width: 84px; padding: 0 12px; }
+  /* Establece el estilo de «.channel-controls». */
   .channel-controls { padding: 20px 1px; gap: 10px; }
+  /* Establece el estilo de «.listen-control». */
   .listen-control { gap: 9px; }
+  /* Establece el estilo de «.listen-control>div». */
   .listen-control>div { flex-direction: column; gap: 3px; }
+  /* Establece el estilo de «.channel-tag». */
   .channel-tag { font-size: 11px; }
 }
+/* Aplica la variante de diseño cuando coincidan las condiciones de pantalla o movimiento. */
 @media (prefers-reduced-motion: reduce) {
+  /* Establece el estilo de «*, *::before, *::after». */
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

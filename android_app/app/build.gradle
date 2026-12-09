@@ -1,21 +1,35 @@
+// Configura «plugins» para la compilación de Android.
 plugins {
+    // Configura «id» para la compilación de Android.
     id 'com.android.application'
 }
 
+// Configura «android» para la compilación de Android.
 android {
+    // Configura «namespace» para la compilación de Android.
     namespace 'com.telecom.ultrasonico'
+    // Configura «compileSdk» para la compilación de Android.
     compileSdk 34
 
+    // Configura «defaultConfig» para la compilación de Android.
     defaultConfig {
+        // Configura «applicationId» para la compilación de Android.
         applicationId "com.telecom.ultrasonico"
+        // Configura «minSdk» para la compilación de Android.
         minSdk 24
+        // Configura «targetSdk» para la compilación de Android.
         targetSdk 34
+        // Configura «versionCode» para la compilación de Android.
         versionCode 1
+        // Configura «versionName» para la compilación de Android.
         versionName "1.0"
     }
 
+    // Configura «buildTypes» para la compilación de Android.
     buildTypes {
+        // Configura «release» para la compilación de Android.
         release {
+            // Configura «minifyEnabled» para la compilación de Android.
             minifyEnabled false
         }
     }

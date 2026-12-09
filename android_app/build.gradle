@@ -1,3 +1,5 @@
+// Configura «plugins» para la compilación de Android.
 plugins {
+    // Configura «id» para la compilación de Android.
     id 'com.android.application' version '8.5.0' apply false
 }

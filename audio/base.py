@@ -2,11 +2,15 @@
 audio/base.py — Interfaz abstracta y excepciones limpias para backends de audio.
 """
 
+# Importa annotations desde __future__.
 from __future__ import annotations
 
+# Importa ABC, abstractmethod desde abc.
 from abc import ABC, abstractmethod
+# Importa Dict, List desde typing.
 from typing import Dict, List
 
+# Importa np.
 import numpy as np
 
 
@@ -17,6 +21,7 @@ class AudioBackendError(RuntimeError):
 class AudioBackend(ABC):
     """Contrato común para todos los backends de captura y reproducción."""
 
+    # Fija «name».
     name: str = "base"
 
     @abstractmethod

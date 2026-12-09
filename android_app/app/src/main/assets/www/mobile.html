@@ -1,207 +1,383 @@
 <!DOCTYPE html>
+<!-- Fija el idioma para el navegador y las herramientas de lectura. -->
 <html lang="es">
+<!-- Agrupa los recursos y metadatos de la página. -->
 <head>
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta charset="UTF-8" />
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- Establece el nombre de la pestaña. -->
   <title>TELECOM-LAB MÓVIL // Walkie-Talkie FSK</title>
+  <!-- Vincula un recurso del documento. -->
   <link rel="manifest" href="/static/manifest.json" />
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta name="theme-color" content="#7C83FD" />
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <!-- Vincula un recurso del documento. -->
   <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <!-- Vincula un recurso del documento. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Vincula un recurso del documento. -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Vincula un recurso del documento. -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Define el aspecto de la página. -->
   <style>
+    /* Declara los colores y medidas que reutiliza la hoja de estilos. */
     :root {
+      /* Configura la propiedad visual «--bg». */
       --bg: #F5F7FB;
+      /* Configura la propiedad visual «--card». */
       --card: #FFFFFF;
+      /* Configura la propiedad visual «--soft». */
       --soft: #EEF1F8;
+      /* Configura la propiedad visual «--border». */
       --border: #E2E6F2;
+      /* Configura la propiedad visual «--text». */
       --text: #2B2D42;
+      /* Configura la propiedad visual «--muted». */
       --muted: #6C7280;
+      /* Configura la propiedad visual «--lavender». */
       --lavender: #7C83FD;
+      /* Configura la propiedad visual «--lavender-bg». */
       --lavender-bg: #EEF0FF;
+      /* Configura la propiedad visual «--mint». */
       --mint: #38B2AC;
+      /* Configura la propiedad visual «--mint-bg». */
       --mint-bg: #E6FAF8;
+      /* Configura la propiedad visual «--peach». */
       --peach: #FF8C7A;
+      /* Configura la propiedad visual «--peach-bg». */
       --peach-bg: #FFF0ED;
     }
+    /* Establece el estilo de «*». */
     * { box-sizing: border-box; }
+    /* Establece el estilo de «body». */
     body {
+      /* Separa este elemento de los demás por fuera del borde. */
       margin: 0;
+      /* Deja espacio entre el borde y el contenido. */
       padding: 12px;
+      /* Pinta el fondo de este elemento. */
       background: var(--bg);
+      /* Usa este color para el texto o el dibujo. */
       color: var(--text);
+      /* Configura la propiedad visual «font-family». */
       font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      /* Configura la propiedad visual «font-size». */
       font-size: 14px;
+      /* Ajusta la separación vertical entre líneas de texto. */
       line-height: 1.45;
     }
+    /* Establece el estilo de «.header». */
     .header {
+      /* Fija la forma en que se distribuyen los elementos. */
       display: flex;
+      /* Configura la propiedad visual «justify-content». */
       justify-content: space-between;
+      /* Configura la propiedad visual «align-items». */
       align-items: center;
+      /* Pinta el fondo de este elemento. */
       background: var(--card);
+      /* Dibuja el borde de la superficie. */
       border: 1px solid var(--border);
+      /* Configura la propiedad visual «border-radius». */
       border-radius: 16px;
+      /* Deja espacio entre el borde y el contenido. */
       padding: 12px 16px;
+      /* Configura la propiedad visual «margin-bottom». */
       margin-bottom: 12px;
+      /* Configura la propiedad visual «box-shadow». */
       box-shadow: 0 4px 14px rgba(43, 45, 66, 0.04);
     }
+    /* Establece el estilo de «.title». */
     .title {
+      /* Usa este color para el texto o el dibujo. */
       color: var(--text);
+      /* Configura la propiedad visual «font-weight». */
       font-weight: 700;
+      /* Configura la propiedad visual «font-size». */
       font-size: 16px;
+      /* Configura la propiedad visual «letter-spacing». */
       letter-spacing: -0.01em;
     }
+    /* Establece el estilo de «.role-badge». */
     .role-badge {
+      /* Deja espacio entre el borde y el contenido. */
       padding: 5px 12px;
+      /* Configura la propiedad visual «border-radius». */
       border-radius: 999px;
+      /* Configura la propiedad visual «font-size». */
       font-size: 12px;
+      /* Configura la propiedad visual «font-weight». */
       font-weight: 700;
+      /* Pinta el fondo de este elemento. */
       background: var(--lavender-bg);
+      /* Usa este color para el texto o el dibujo. */
       color: var(--lavender);
     }
+    /* Establece el estilo de «.role-badge.rx». */
     .role-badge.rx {
+      /* Pinta el fondo de este elemento. */
       background: var(--mint-bg);
+      /* Usa este color para el texto o el dibujo. */
       color: var(--mint);
     }
+    /* Establece el estilo de «.card». */
     .card {
+      /* Pinta el fondo de este elemento. */
       background: var(--card);
+      /* Dibuja el borde de la superficie. */
       border: 1px solid var(--border);
+      /* Configura la propiedad visual «border-radius». */
       border-radius: 16px;
+      /* Deja espacio entre el borde y el contenido. */
       padding: 14px;
+      /* Configura la propiedad visual «margin-bottom». */
       margin-bottom: 12px;
+      /* Configura la propiedad visual «box-shadow». */
       box-shadow: 0 4px 14px rgba(43, 45, 66, 0.04);
     }
+    /* Establece el estilo de «.card-title». */
     .card-title {
+      /* Configura la propiedad visual «font-size». */
       font-size: 12px;
+      /* Usa este color para el texto o el dibujo. */
       color: var(--muted);
+      /* Configura la propiedad visual «font-weight». */
       font-weight: 700;
+      /* Configura la propiedad visual «text-transform». */
       text-transform: uppercase;
+      /* Configura la propiedad visual «letter-spacing». */
       letter-spacing: 0.04em;
+      /* Configura la propiedad visual «margin-bottom». */
       margin-bottom: 10px;
+      /* Fija la forma en que se distribuyen los elementos. */
       display: flex;
+      /* Configura la propiedad visual «justify-content». */
       justify-content: space-between;
+      /* Configura la propiedad visual «align-items». */
       align-items: center;
     }
+    /* Establece el estilo de «label». */
     label {
+      /* Fija la forma en que se distribuyen los elementos. */
       display: block;
+      /* Configura la propiedad visual «font-size». */
       font-size: 11px;
+      /* Configura la propiedad visual «font-weight». */
       font-weight: 600;
+      /* Usa este color para el texto o el dibujo. */
       color: var(--muted);
+      /* Configura la propiedad visual «margin-bottom». */
       margin-bottom: 4px;
     }
+    /* Establece el estilo de «select, textarea, button». */
     select, textarea, button {
+      /* Define cuánto espacio horizontal ocupa el elemento. */
       width: 100%;
+      /* Deja espacio entre el borde y el contenido. */
       padding: 11px 12px;
+      /* Configura la propiedad visual «margin-bottom». */
       margin-bottom: 8px;
+      /* Pinta el fondo de este elemento. */
       background: var(--soft);
+      /* Usa este color para el texto o el dibujo. */
       color: var(--text);
+      /* Dibuja el borde de la superficie. */
       border: 1px solid var(--border);
+      /* Configura la propiedad visual «border-radius». */
       border-radius: 12px;
+      /* Configura la propiedad visual «font-family». */
       font-family: inherit;
+      /* Configura la propiedad visual «font-size». */
       font-size: 14px;
+      /* Configura la propiedad visual «outline». */
       outline: none;
     }
+    /* Establece el estilo de «select:focus, textarea:focus». */
     select:focus, textarea:focus {
+      /* Configura la propiedad visual «border-color». */
       border-color: var(--lavender);
+      /* Pinta el fondo de este elemento. */
       background: var(--card);
     }
+    /* Establece el estilo de «button». */
     button {
+      /* Configura la propiedad visual «font-weight». */
       font-weight: 700;
+      /* Configura la propiedad visual «cursor». */
       cursor: pointer;
+      /* Dibuja el borde de la superficie. */
       border: none;
+      /* Suaviza el cambio visual entre estados. */
       transition: transform 0.08s ease, opacity 0.15s ease;
     }
+    /* Establece el estilo de «button:active». */
     button:active { transform: scale(0.98); }
+    /* Establece el estilo de «button.primary». */
     button.primary {
+      /* Pinta el fondo de este elemento. */
       background: var(--lavender);
+      /* Usa este color para el texto o el dibujo. */
       color: #FFFFFF;
     }
+    /* Establece el estilo de «button.mint». */
     button.mint {
+      /* Pinta el fondo de este elemento. */
       background: var(--mint-bg);
+      /* Usa este color para el texto o el dibujo. */
       color: var(--mint);
+      /* Dibuja el borde de la superficie. */
       border: 1px solid #BCEAE5;
     }
+    /* Establece el estilo de «button.peach». */
     button.peach {
+      /* Pinta el fondo de este elemento. */
       background: var(--peach-bg);
+      /* Usa este color para el texto o el dibujo. */
       color: #D9534F;
+      /* Dibuja el borde de la superficie. */
       border: 1px solid #FAD2CC;
     }
+    /* Establece el estilo de «.grid-2». */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    /* Establece el estilo de «.metrics». */
     .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    /* Establece el estilo de «.m-box». */
     .m-box {
+      /* Pinta el fondo de este elemento. */
       background: var(--card);
+      /* Dibuja el borde de la superficie. */
       border: 1px solid var(--border);
+      /* Configura la propiedad visual «border-radius». */
       border-radius: 14px;
+      /* Deja espacio entre el borde y el contenido. */
       padding: 10px 8px;
+      /* Configura la propiedad visual «text-align». */
       text-align: center;
+      /* Configura la propiedad visual «box-shadow». */
       box-shadow: 0 2px 8px rgba(43, 45, 66, 0.03);
     }
+    /* Establece el estilo de «.m-lbl». */
     .m-lbl { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    /* Establece el estilo de «.m-val». */
     .m-val { font-size: 13px; color: var(--lavender); font-weight: 700; margin-top: 3px; }
+    /* Establece el estilo de «canvas». */
     canvas {
+      /* Define cuánto espacio horizontal ocupa el elemento. */
       width: 100%;
+      /* Define cuánto espacio vertical ocupa el elemento. */
       height: 115px;
+      /* Pinta el fondo de este elemento. */
       background: #FAFBFD;
+      /* Dibuja el borde de la superficie. */
       border: 1px solid var(--border);
+      /* Configura la propiedad visual «border-radius». */
       border-radius: 12px;
+      /* Fija la forma en que se distribuyen los elementos. */
       display: block;
+      /* Configura la propiedad visual «margin-bottom». */
       margin-bottom: 10px;
     }
+    /* Establece el estilo de «.rx-box». */
     .rx-box {
+      /* Pinta el fondo de este elemento. */
       background: var(--mint-bg);
+      /* Dibuja el borde de la superficie. */
       border: 1px solid #BCEAE5;
+      /* Configura la propiedad visual «border-radius». */
       border-radius: 12px;
+      /* Deja espacio entre el borde y el contenido. */
       padding: 14px;
+      /* Configura la propiedad visual «min-height». */
       min-height: 54px;
+      /* Configura la propiedad visual «font-size». */
       font-size: 16px;
+      /* Configura la propiedad visual «font-weight». */
       font-weight: 700;
+      /* Usa este color para el texto o el dibujo. */
       color: #1F6F6B;
+      /* Configura la propiedad visual «margin-bottom». */
       margin-bottom: 6px;
+      /* Configura la propiedad visual «word-break». */
       word-break: break-word;
     }
+    /* Establece el estilo de «.status-pill». */
     .status-pill {
+      /* Configura la propiedad visual «font-size». */
       font-size: 11px;
+      /* Deja espacio entre el borde y el contenido. */
       padding: 3px 9px;
+      /* Configura la propiedad visual «border-radius». */
       border-radius: 999px;
+      /* Pinta el fondo de este elemento. */
       background: var(--soft);
+      /* Usa este color para el texto o el dibujo. */
       color: var(--muted);
     }
+    /* Establece el estilo de «.log». */
     .log {
+      /* Pinta el fondo de este elemento. */
       background: var(--soft);
+      /* Dibuja el borde de la superficie. */
       border: 1px solid var(--border);
+      /* Configura la propiedad visual «border-radius». */
       border-radius: 12px;
+      /* Deja espacio entre el borde y el contenido. */
       padding: 10px;
+      /* Define cuánto espacio vertical ocupa el elemento. */
       height: 85px;
+      /* Configura la propiedad visual «overflow-y». */
       overflow-y: auto;
+      /* Configura la propiedad visual «font-size». */
       font-size: 12px;
+      /* Configura la propiedad visual «white-space». */
       white-space: pre-wrap;
+      /* Usa este color para el texto o el dibujo. */
       color: var(--muted);
     }
   </style>
 </head>
+<!-- Contiene la interfaz visible. -->
 <body>
+  <!-- Agrupa esta zona de la interfaz. Aplica el estilo «header». -->
   <div class="header">
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «title». -->
     <div class="title">Telecom-Lab FSK</div>
+    <!-- Agrupa esta zona de la interfaz. Usa el identificador «role-badge» para encontrar este elemento. -->
     <div id="role-badge" class="role-badge">EMISOR</div>
   </div>
 
   <!-- CONTROL HALF-DUPLEX -->
   <div class="card">
+    <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-swap» para encontrar este elemento. -->
     <button id="btn-swap" class="mint">⇄ Cambiar a Receptor (Half-Duplex)</button>
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «grid-2». -->
     <div class="grid-2">
+      <!-- Agrupa esta zona de la interfaz. -->
       <div>
+        <!-- Asocia el texto visible con su control. -->
         <label>Banda de Frecuencia</label>
+        <!-- Permite escoger un valor definido por el programa. Usa el identificador «band-select» para encontrar este elemento. -->
         <select id="band-select">
+          <!-- Define una opción seleccionable. -->
           <option value="audible">Audible (1.8 / 2.6 kHz)</option>
+          <!-- Define una opción seleccionable. -->
           <option value="ultra">Ultrasónica (18.5 / 19.5 kHz)</option>
         </select>
       </div>
+      <!-- Agrupa esta zona de la interfaz. -->
       <div>
+        <!-- Asocia el texto visible con su control. -->
         <label>Velocidad (Baudios)</label>
+        <!-- Permite escoger un valor definido por el programa. Usa el identificador «baud-select» para encontrar este elemento. -->
         <select id="baud-select">
+          <!-- Define una opción seleccionable. -->
           <option value="25" selected>25 bps (Estable)</option>
+          <!-- Define una opción seleccionable. -->
           <option value="40">40 bps (Rápido)</option>
         </select>
       </div>
@@ -210,458 +386,786 @@
 
   <!-- MODO EMISOR -->
   <div id="tx-panel" class="card">
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «card-title». -->
     <div class="card-title"><span>Emisor (Modulador FSK + CRC-16)</span></div>
+    <!-- Captura un mensaje que puede ocupar varias líneas. Usa el identificador «tx-text» para encontrar este elemento. -->
     <textarea id="tx-text" rows="2" placeholder="Escribe el mensaje a enviar...">Hola Telecomunicaciones!</textarea>
+    <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-send» para encontrar este elemento. -->
     <button id="btn-send" class="primary">Transmitir Mensaje</button>
   </div>
 
   <!-- MODO RECEPTOR -->
   <div id="rx-panel" class="card" style="display:none;">
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «card-title». -->
     <div class="card-title">
+      <!-- Delimita un fragmento dentro de una línea. -->
       <span>Receptor (Filtro Pasa-Banda + Goertzel)</span>
+      <!-- Delimita un fragmento dentro de una línea. Usa el identificador «rx-status» para encontrar este elemento. -->
       <span id="rx-status" class="status-pill">INACTIVO</span>
     </div>
+    <!-- Activa la operación indicada en su etiqueta. Usa el identificador «btn-listen» para encontrar este elemento. -->
     <button id="btn-listen" class="primary">Activar Escucha por Micrófono</button>
+    <!-- Asocia el texto visible con su control. -->
     <label>Mensaje Recibido</label>
+    <!-- Agrupa esta zona de la interfaz. Usa el identificador «rx-output» para encontrar este elemento. -->
     <div id="rx-output" class="rx-box">En espera de señal...</div>
   </div>
 
   <!-- MÉTRICAS BÁSICAS -->
   <div class="metrics">
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «m-box». -->
     <div class="m-box"><div class="m-lbl">Detección</div><div class="m-val" id="m-crc">CRC-16</div></div>
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «m-box». -->
     <div class="m-box"><div class="m-lbl">Frecuencias</div><div class="m-val" id="m-freqs">1.8/2.6k</div></div>
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «m-box». -->
     <div class="m-box"><div class="m-lbl">Trama</div><div class="m-val" id="m-frame">—</div></div>
   </div>
 
   <!-- 2 GRÁFICAS BÁSICAS CON PALETA PASTEL CLARA -->
   <div class="card">
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «card-title». -->
     <div class="card-title"><span>1. Forma de Onda (Dominio del Tiempo)</span></div>
+    <!-- Reserva la superficie donde JavaScript dibuja la gráfica. Usa el identificador «cv-wave» para encontrar este elemento. -->
     <canvas id="cv-wave" width="360" height="115"></canvas>
 
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «card-title». -->
     <div class="card-title"><span>2. Espectro de Frecuencias (FSK)</span></div>
+    <!-- Reserva la superficie donde JavaScript dibuja la gráfica. Usa el identificador «cv-fft» para encontrar este elemento. -->
     <canvas id="cv-fft" width="360" height="115"></canvas>
   </div>
 
+  <!-- Agrupa esta zona de la interfaz. Aplica el estilo «card». -->
   <div class="card">
+    <!-- Agrupa esta zona de la interfaz. Aplica el estilo «card-title». -->
     <div class="card-title"><span>Registro de Eventos</span></div>
+    <!-- Agrupa esta zona de la interfaz. Usa el identificador «mobile-log» para encontrar este elemento. -->
     <div id="mobile-log" class="log">Sistema listo.</div>
   </div>
 
+  <!-- Carga el código que da comportamiento a la interfaz. -->
   <script>
+    // Define el valor de «LAVENDER».
     const LAVENDER = "#7C83FD", MINT = "#38B2AC", PEACH = "#FF8C7A", GRID = "#E5E8F0";
+    // Define el patrón conocido que anuncia el inicio de una trama.
     const PREAMBLE = [1,0,1,0,1,0,1,0, 1,1,0,0,1,1,0,0];
+    // Define el valor de «START_BYTE».
     const START_BYTE = 0x7E;
 
+    // Inicializa el valor de «role».
     let role = "emisor";
+    // Inicializa el valor de «ws».
     let ws = null;
+    // Inicializa el valor de «audioCtx».
     let audioCtx = null;
+    // Inicializa el valor de «micStream».
     let micStream = null;
+    // Inicializa el valor de «scriptNode».
     let scriptNode = null;
+    // Inicializa el valor de «analyser».
     let analyser = null;
+    // Inicializa el valor de «bandpassNode».
     let bandpassNode = null;
+    // Inicializa el valor de «isListening».
     let isListening = false;
+    // Inicializa el valor de «lastDrawTs».
     let lastDrawTs = 0;
 
+    // Inicializa el valor de «rxBuffer».
     let rxBuffer = [];
+    // Inicializa el valor de «rxState».
     let rxState = "SEARCH";
+    // Inicializa el valor de «rxBits».
     let rxBits = [];
+    // Inicializa el valor de «expectedBitsCount».
     let expectedBitsCount = 0;
+    // Inicializa el valor de «lastShownMsg».
     let lastShownMsg = "";
+    // Inicializa el valor de «lastShownTime».
     let lastShownTime = 0;
 
+    // Localiza en la página el control "mobile-log".
     const logEl = document.getElementById("mobile-log");
+    // Define addLog, operación utilizada por el flujo de este módulo.
     function addLog(msg) {
+      // Actualiza el valor de «textContent» para el siguiente paso.
       logEl.textContent = `[${new Date().toLocaleTimeString()}] ${msg}\n` + logEl.textContent.slice(0, 1200);
     }
 
+    // Define getParams, operación utilizada por el flujo de este módulo.
     function getParams() {
+      // Define el valor de «ultra».
       const ultra = document.getElementById("band-select").value === "ultra";
+      // Define los símbolos por segundo.
       const baud = parseInt(document.getElementById("baud-select").value, 10) || 25;
+      // Devuelve el resultado a quien llamó esta operación.
       return {
+        // Incluye el valor de «f0» en este objeto.
         f0: ultra ? 18500 : 1800,
+        // Incluye el valor de «f1» en este objeto.
         f1: ultra ? 19500 : 2600,
         baud
       };
     }
 
+    // Define updateFreqLabel, operación utilizada por el flujo de este módulo.
     function updateFreqLabel() {
+      // Define el valor de «getParams» a partir de getParams.
       const { f0, f1 } = getParams();
+      // Actualiza el valor de «textContent» para el siguiente paso.
       document.getElementById("m-freqs").textContent = `${(f0/1000).toFixed(1)}/${(f1/1000).toFixed(1)}k`;
+      // Evalúa bandpassNode && audioCtx para decidir si entra en esta rama.
       if (bandpassNode && audioCtx) {
+        // Define el valor de «center».
         const center = (f0 + f1) / 2;
+        // Define el valor de «bw» a partir de max.
         const bw = Math.max(800, Math.abs(f1 - f0) * 1.8);
+        // Ejecuta setValueAtTime con los datos de este paso.
         bandpassNode.frequency.setValueAtTime(center, audioCtx.currentTime);
+        // Ejecuta setValueAtTime con los datos de este paso.
         bandpassNode.Q.setValueAtTime(center / bw, audioCtx.currentTime);
       }
     }
 
     // Conexión automática silenciosa con el backend Python (sin UI visible)
     function initSilentBridge() {
+      // Interrumpe esta ruta si la condición indica que no debe continuar.
       if (!location.protocol.startsWith("http")) return;
+      // Ejecuta el paso que puede fallar y prepara su manejo o limpieza.
       try {
+        // Define el valor de «proto».
         const proto = location.protocol === "https:" ? "wss:" : "ws:";
+        // Define el valor de «cid».
         const cid = "mob-" + Math.random().toString(36).slice(2, 7);
+        // Actualiza el valor de «ws» para el siguiente paso.
         ws = new WebSocket(`${proto}//${location.host}/ws/mobile/${cid}`);
+        // Actualiza el valor de «onopen» para el siguiente paso.
         ws.onopen = () => {
+          // Ejecuta send con los datos de este paso.
           ws.send(JSON.stringify({ type: "set_role", role }));
         };
+        // Actualiza el valor de «onmessage» para el siguiente paso.
         ws.onmessage = (ev) => {
+          // Define el valor de «msg» a partir de parse.
           const msg = JSON.parse(ev.data);
+          // Evalúa msg.type === "rx_message" && role === "receptor" && msg.text para decidir si entra en esta rama.
           if (msg.type === "rx_message" && role === "receptor" && msg.text) {
+            // Ejecuta showReceivedMessage con los datos de este paso.
             showReceivedMessage(msg.text, true, msg.frame_bytes || (msg.text.length + 4));
           }
         };
+        // Actualiza el valor de «onclose» para el siguiente paso.
         ws.onclose = () => {
+          // Ejecuta setTimeout con los datos de este paso.
           setTimeout(initSilentBridge, 3000);
         };
       } catch (_) {}
     }
 
+    // Define showReceivedMessage, operación utilizada por el flujo de este módulo.
     function showReceivedMessage(text, crcOk, frameBytes) {
+      // Define el valor de «now».
       const now = Date.now();
+      // Interrumpe esta ruta si la condición indica que no debe continuar.
       if (text === lastShownMsg && now - lastShownTime < 1200) return;
+      // Actualiza el valor de «lastShownMsg» para el siguiente paso.
       lastShownMsg = text;
+      // Actualiza el valor de «lastShownTime» para el siguiente paso.
       lastShownTime = now;
 
+      // Actualiza el valor de «textContent» para el siguiente paso.
       document.getElementById("rx-output").textContent = crcOk ? text : `${text} (CRC Error)`;
+      // Evalúa frameBytes para decidir si entra en esta rama.
       if (frameBytes) document.getElementById("m-frame").textContent = `${frameBytes} B`;
+      // Localiza en la página el control "m-crc".
       const crcEl = document.getElementById("m-crc");
+      // Actualiza el valor de «textContent» para el siguiente paso.
       crcEl.textContent = crcOk ? "CRC OK" : "CRC ERR";
+      // Actualiza el valor de «color» para el siguiente paso.
       crcEl.style.color = crcOk ? MINT : "#D9534F";
+      // Ejecuta addLog con los datos de este paso.
       addLog(crcOk ? `Mensaje recibido: "${text}"` : `Trama con error de CRC: "${text}"`);
     }
 
+    // Define computeCRC16, operación utilizada por el flujo de este módulo.
     function computeCRC16(bytes) {
+      // Inicializa el residuo de comprobación.
       let crc = 0;
+      // Recorre los bytes del texto o la trama y procesa cada valor.
       for (const b of bytes) {
+        // Actualiza el residuo de comprobación para el siguiente paso.
         crc ^= (b << 8);
+        // Procesa los elementos mientras se cumpla i < 8.
         for (let i = 0; i < 8; i++) {
+          // Actualiza el residuo de comprobación para el siguiente paso.
           crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
         }
       }
+      // Devuelve el residuo de comprobación a quien llamó esta operación.
       return crc;
     }
 
+    // Define bytesToBits, operación utilizada por el flujo de este módulo.
     function bytesToBits(bytes) {
+      // Define el valor de «bits».
       const bits = [];
+      // Recorre los bytes del texto o la trama y procesa cada valor.
       for (const b of bytes) {
+        // Procesa los elementos mientras se cumpla i >= 0.
         for (let i = 7; i >= 0; i--) bits.push((b >> i) & 1);
       }
+      // Devuelve el valor de «bits» a quien llamó esta operación.
       return bits;
     }
 
+    // Define bitsToBytes, operación utilizada por el flujo de este módulo.
     function bitsToBytes(bits) {
+      // Define el valor de «out».
       const out = [];
+      // Procesa los elementos mientras se cumpla i + 8 <= bits.length.
       for (let i = 0; i + 8 <= bits.length; i += 8) {
+        // Inicializa el valor de «v».
         let v = 0;
+        // Procesa los elementos mientras se cumpla j < 8.
         for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+        // Incorpora el dato calculado al conjunto en uso.
         out.push(v);
       }
+      // Devuelve el resultado a quien llamó esta operación.
       return new Uint8Array(out);
     }
 
+    // Define goertzelPower, operación utilizada por el flujo de este módulo.
     function goertzelPower(samples, offset, len, targetFreq, fs) {
+      // Define el valor de «omega».
       const omega = (2 * Math.PI * targetFreq) / fs;
+      // Define el valor de «coeff».
       const coeff = 2 * Math.cos(omega);
+      // Inicializa el valor de «s1».
       let s1 = 0, s2 = 0;
+      // Define el valor de «denom» a partir de max.
       const denom = Math.max(1, len - 1);
+      // Procesa los elementos mientras se cumpla i < len.
       for (let i = 0; i < len; i++) {
+        // Define el valor de «win».
         const win = 0.5 * (1 - Math.cos((2 * Math.PI * i) / denom));
+        // Define el valor de «s0».
         const s0 = (samples[offset + i] * win) + coeff * s1 - s2;
+        // Actualiza el valor de «s2» para el siguiente paso.
         s2 = s1;
+        // Actualiza el valor de «s1» para el siguiente paso.
         s1 = s0;
       }
+      // Devuelve el valor de «max» a quien llamó esta operación.
       return Math.max(0, (s2 * s2 + s1 * s1 - coeff * s1 * s2) / (len * len));
     }
 
+    // Define drawWave, operación utilizada por el flujo de este módulo.
     function drawWave(samples, color) {
+      // Localiza en la página el control "cv-wave".
       const cv = document.getElementById("cv-wave");
+      // Define el valor de «ctx» a partir de getContext.
       const ctx = cv.getContext("2d");
+      // Define el valor de «w» a partir de width.
       const w = cv.width, h = cv.height;
+      // Actualiza el valor de «fillStyle» para el siguiente paso.
       ctx.fillStyle = "#FAFBFD";
+      // Ejecuta fillRect con los datos de este paso.
       ctx.fillRect(0, 0, w, h);
+      // Actualiza el valor de «strokeStyle» para el siguiente paso.
       ctx.strokeStyle = GRID;
+      // Actualiza el valor de «lineWidth» para el siguiente paso.
       ctx.lineWidth = 1;
+      // Procesa los elementos mientras se cumpla y < h.
       for (let y = h / 4; y < h; y += h / 4) {
+        // Ejecuta beginPath con los datos de este paso.
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
+      // Interrumpe esta ruta si la condición indica que no debe continuar.
       if (!samples || !samples.length) return;
+      // Actualiza el valor de «strokeStyle» para el siguiente paso.
       ctx.strokeStyle = color;
+      // Actualiza el valor de «lineWidth» para el siguiente paso.
       ctx.lineWidth = 2;
+      // Ejecuta beginPath con los datos de este paso.
       ctx.beginPath();
+      // Define el valor de «step» a partir de max.
       const step = Math.max(1, Math.floor(samples.length / 110));
+      // Inicializa el valor de «xIdx».
       let xIdx = 0;
+      // Define el valor de «totalPts» a partir de ceil.
       const totalPts = Math.ceil(samples.length / step);
+      // Procesa los elementos mientras se cumpla i < samples.length.
       for (let i = 0; i < samples.length; i += step) {
+        // Define el valor de «x».
         const x = (xIdx / Math.max(1, totalPts - 1)) * w;
+        // Define el valor de «y».
         const y = h / 2 - samples[i] * (h * 0.42);
+        // Evalúa xIdx === 0 para decidir si entra en esta rama.
         if (xIdx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        // Actualiza el valor de «xIdx» para el siguiente paso.
         xIdx++;
       }
+      // Ejecuta stroke con los datos de este paso.
       ctx.stroke();
     }
 
+    // Define drawSpectrumBars, operación utilizada por el flujo de este módulo.
     function drawSpectrumBars(freqBins, nyq) {
+      // Localiza en la página el control "cv-fft".
       const cv = document.getElementById("cv-fft");
+      // Define el valor de «ctx» a partir de getContext.
       const ctx = cv.getContext("2d");
+      // Define el valor de «w» a partir de width.
       const w = cv.width, h = cv.height;
+      // Actualiza el valor de «fillStyle» para el siguiente paso.
       ctx.fillStyle = "#FAFBFD";
+      // Ejecuta fillRect con los datos de este paso.
       ctx.fillRect(0, 0, w, h);
+      // Actualiza el valor de «strokeStyle» para el siguiente paso.
       ctx.strokeStyle = GRID;
+      // Actualiza el valor de «lineWidth» para el siguiente paso.
       ctx.lineWidth = 1;
+      // Procesa los elementos mientras se cumpla y < h.
       for (let y = h / 4; y < h; y += h / 4) {
+        // Ejecuta beginPath con los datos de este paso.
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
+      // Interrumpe esta ruta si la condición indica que no debe continuar.
       if (!freqBins || !freqBins.length) return;
+      // Define el valor de «getParams» a partir de getParams.
       const { f0, f1 } = getParams();
+      // Actualiza el valor de «strokeStyle» para el siguiente paso.
       ctx.strokeStyle = LAVENDER;
+      // Actualiza el valor de «lineWidth» para el siguiente paso.
       ctx.lineWidth = 2;
+      // Ejecuta beginPath con los datos de este paso.
       ctx.beginPath();
+      // Define el valor de «step» a partir de max.
       const step = Math.max(1, Math.floor(freqBins.length / 110));
+      // Procesa los elementos mientras se cumpla i < freqBins.length.
       for (let i = 0; i < freqBins.length; i += step) {
+        // Define el valor de «freq».
         const freq = (i / freqBins.length) * nyq;
+        // Define el valor de «x».
         const x = (freq / nyq) * w;
+        // Define el valor de «db» a partir de max.
         const db = Math.max(-90, Math.min(0, freqBins[i]));
+        // Define el valor de «y».
         const y = h - ((db + 90) / 90) * (h - 14) - 6;
+        // Evalúa i === 0 para decidir si entra en esta rama.
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
+      // Ejecuta stroke con los datos de este paso.
       ctx.stroke();
 
+      // Ejecuta forEach con los datos de este paso.
       [f0, f1].forEach((f, idx) => {
+        // Define el valor de «mx».
         const mx = (f / nyq) * w;
+        // Actualiza el valor de «strokeStyle» para el siguiente paso.
         ctx.strokeStyle = idx === 0 ? MINT : PEACH;
+        // Actualiza el valor de «lineWidth» para el siguiente paso.
         ctx.lineWidth = 1.5;
+        // Ejecuta beginPath con los datos de este paso.
         ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, h); ctx.stroke();
       });
     }
 
+    // Define transmitText, operación utilizada por el flujo de este módulo.
     async function transmitText() {
+      // Define el contenido de texto.
       const text = document.getElementById("tx-text").value.trim();
+      // Interrumpe esta ruta si la condición indica que no debe continuar.
       if (!text) return addLog("Escribe un mensaje antes de transmitir.");
 
+      // Actualiza el valor de «audioCtx» para el siguiente paso.
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      // Evalúa audioCtx.state === "suspended" para decidir si entra en esta rama.
       if (audioCtx.state === "suspended") await audioCtx.resume();
+      // Define el valor de «fs» a partir de sampleRate.
       const fs = audioCtx.sampleRate;
+      // Define el valor de «getParams» a partir de getParams.
       const { f0, f1, baud } = getParams();
+      // Define las muestras por símbolo.
       const sps = Math.floor(fs / baud);
 
+      // Define los bytes del contenido.
       const payload = new TextEncoder().encode(text).slice(0, 64);
+      // Define el contenido protegido.
       const body = new Uint8Array([payload.length, ...payload]);
+      // Define el residuo de comprobación.
       const crc = computeCRC16(body);
+      // Define el valor de «frameBytes».
       const frameBytes = new Uint8Array([START_BYTE, ...body, (crc >> 8) & 0xFF, crc & 0xFF]);
+      // Define el valor de «bits».
       const bits = [...PREAMBLE, ...bytesToBits(frameBytes)];
 
+      // Define el valor de «buf» a partir de createBuffer.
       const buf = audioCtx.createBuffer(1, bits.length * sps, fs);
+      // Define el valor de «ch» a partir de getChannelData.
       const ch = buf.getChannelData(0);
+      // Inicializa la fase de la onda.
       let phase = 0;
+      // Procesa los elementos mientras se cumpla b < bits.length.
       for (let b = 0; b < bits.length; b++) {
+        // Define el valor de «freq».
         const freq = bits[b] ? f1 : f0;
+        // Define el valor de «inc».
         const inc = (2 * Math.PI * freq) / fs;
+        // Procesa los elementos mientras se cumpla n < sps.
         for (let n = 0; n < sps; n++) {
+          // Actualiza el resultado para el siguiente paso.
           ch[b * sps + n] = 0.75 * Math.sin(phase);
+          // Actualiza la fase de la onda para el siguiente paso.
           phase += inc;
         }
       }
 
+      // Define el valor de «src» a partir de createBufferSource.
       const src = audioCtx.createBufferSource();
+      // Actualiza el búfer de muestras para el siguiente paso.
       src.buffer = buf;
+      // Encadena este nodo con el siguiente para que fluya el audio.
       src.connect(audioCtx.destination);
+      // Ejecuta start con los datos de este paso.
       src.start();
 
       // Envío silencioso por el puente Python activo en segundo plano
       if (ws && ws.readyState === WebSocket.OPEN) {
+        // Ejecuta send con los datos de este paso.
         ws.send(JSON.stringify({ type: "send_text", text }));
       }
 
+      // Actualiza el valor de «textContent» para el siguiente paso.
       document.getElementById("m-frame").textContent = `${frameBytes.length} B`;
+      // Actualiza el valor de «textContent» para el siguiente paso.
       document.getElementById("m-crc").textContent = `0x${crc.toString(16).toUpperCase().padStart(4, "0")}`;
+      // Actualiza el valor de «color» para el siguiente paso.
       document.getElementById("m-crc").style.color = LAVENDER;
+      // Ejecuta drawWave con los datos de este paso.
       drawWave(ch.slice(0, Math.min(ch.length, 600)), LAVENDER);
+      // Define el valor de «bins» a partir de fill.
       const bins = new Float32Array(120).fill(-85);
+      // Define el valor de «nyq».
       const nyq = fs / 2;
+      // Actualiza el valor de «min» para el siguiente paso.
       bins[Math.min(119, Math.floor((f0 / nyq) * 120))] = -10;
+      // Actualiza el valor de «min» para el siguiente paso.
       bins[Math.min(119, Math.floor((f1 / nyq) * 120))] = -10;
+      // Ejecuta drawSpectrumBars con los datos de este paso.
       drawSpectrumBars(bins, nyq);
 
+      // Ejecuta addLog con los datos de este paso.
       addLog(`Enviado (${f0}/${f1} Hz): "${text}"`);
     }
 
+    // Define processRxAudio, operación utilizada por el flujo de este módulo.
     function processRxAudio(chunk, fs) {
+      // Procesa los elementos mientras se cumpla i < chunk.length.
       for (let i = 0; i < chunk.length; i++) rxBuffer.push(chunk[i]);
 
+      // Define el valor de «getParams» a partir de getParams.
       const { f0, f1, baud } = getParams();
+      // Define las muestras por símbolo.
       const sps = Math.floor(fs / baud);
+      // Define el valor de «step» a partir de max.
       const step = Math.max(64, Math.floor(sps / 6));
 
+      // Procesa los elementos mientras se cumpla rxBuffer.length >= sps.
       while (rxBuffer.length >= sps) {
+        // Evalúa rxState === "SEARCH" para decidir si entra en esta rama.
         if (rxState === "SEARCH") {
+          // Define el valor de «p0» a partir de goertzelPower.
           const p0 = goertzelPower(rxBuffer, 0, sps, f0, fs);
+          // Define el valor de «p1» a partir de goertzelPower.
           const p1 = goertzelPower(rxBuffer, 0, sps, f1, fs);
+          // Define la cantidad de bloques.
           const total = p0 + p1;
+          // Define la diferencia relativa entre las energías de ambos tonos.
           const contrast = Math.abs(p1 - p0) / (total + 1e-12);
 
+          // Evalúa total > 1e-9 && contrast > 0.30 para decidir si entra en esta rama.
           if (total > 1e-9 && contrast > 0.30) {
+            // Actualiza el valor de «textContent» para el siguiente paso.
             document.getElementById("rx-status").textContent = p1 > p0 ? "TONO f1 (1)" : "TONO f0 (0)";
           } else {
+            // Actualiza el valor de «textContent» para el siguiente paso.
             document.getElementById("rx-status").textContent = "ESCUCHANDO";
           }
 
+          // Evalúa total > 1e-9 && contrast > 0.25 && rxBuffer.length >= PREAMBLE.length * sps para decidir si entra en esta rama.
           if (total > 1e-9 && contrast > 0.25 && rxBuffer.length >= PREAMBLE.length * sps) {
+            // Inicializa el valor de «matches».
             let matches = 0;
+            // Inicializa el valor de «goodContrast».
             let goodContrast = 0;
+            // Procesa los elementos mientras se cumpla k < PREAMBLE.length.
             for (let k = 0; k < PREAMBLE.length; k++) {
+              // Define el valor de «b0» a partir de goertzelPower.
               const b0 = goertzelPower(rxBuffer, k * sps, sps, f0, fs);
+              // Define el valor de «b1» a partir de goertzelPower.
               const b1 = goertzelPower(rxBuffer, k * sps, sps, f1, fs);
+              // Define el valor de «bt».
               const bt = b0 + b1;
+              // Evalúa bt > 1e-9 && Math.abs(b1 - b0) / bt > 0.20 para decidir si entra en esta rama.
               if (bt > 1e-9 && Math.abs(b1 - b0) / bt > 0.20) goodContrast++;
+              // Evalúa (b1 > b0 ? 1 : 0) === PREAMBLE[k] para decidir si entra en esta rama.
               if ((b1 > b0 ? 1 : 0) === PREAMBLE[k]) matches++;
             }
+            // Evalúa matches >= 13 && goodContrast >= 10 para decidir si entra en esta rama.
             if (matches >= 13 && goodContrast >= 10) {
+              // Ejecuta splice con los datos de este paso.
               rxBuffer.splice(0, PREAMBLE.length * sps);
+              // Actualiza el valor de «rxState» para el siguiente paso.
               rxState = "READ_HEADER";
+              // Actualiza el valor de «rxBits» para el siguiente paso.
               rxBits = [];
+              // Actualiza el valor de «textContent» para el siguiente paso.
               document.getElementById("rx-status").textContent = "RECIBIENDO...";
+              // Pasa al siguiente elemento sin procesar el resto de este paso.
               continue;
             }
           }
+          // Ejecuta splice con los datos de este paso.
           rxBuffer.splice(0, step);
         } else if (rxState === "READ_HEADER") {
+          // Procesa los elementos mientras se cumpla rxBuffer.length >= sps && rxBits.length < 16.
           while (rxBuffer.length >= sps && rxBits.length < 16) {
+            // Define el valor de «p0» a partir de goertzelPower.
             const p0 = goertzelPower(rxBuffer, 0, sps, f0, fs);
+            // Define el valor de «p1» a partir de goertzelPower.
             const p1 = goertzelPower(rxBuffer, 0, sps, f1, fs);
+            // Incorpora el dato calculado al conjunto en uso.
             rxBits.push(p1 > p0 ? 1 : 0);
+            // Ejecuta splice con los datos de este paso.
             rxBuffer.splice(0, sps);
           }
+          // Evalúa rxBits.length === 16 para decidir si entra en esta rama.
           if (rxBits.length === 16) {
+            // Define el valor de «hdr» a partir de bitsToBytes.
             const hdr = bitsToBytes(rxBits);
+            // Evalúa hdr[0] !== START_BYTE || hdr[1] === 0 || hdr[1] > 64 para decidir si entra en esta rama.
             if (hdr[0] !== START_BYTE || hdr[1] === 0 || hdr[1] > 64) {
+              // Actualiza el valor de «rxState» para el siguiente paso.
               rxState = "SEARCH";
+              // Actualiza el valor de «rxBits» para el siguiente paso.
               rxBits = [];
+              // Actualiza el valor de «textContent» para el siguiente paso.
               document.getElementById("rx-status").textContent = "ESCUCHANDO";
             } else {
+              // Actualiza el valor de «expectedBitsCount» para el siguiente paso.
               expectedBitsCount = (hdr[1] + 2) * 8;
+              // Actualiza el valor de «rxState» para el siguiente paso.
               rxState = "READ_BODY";
+              // Actualiza el valor de «rxBits» para el siguiente paso.
               rxBits = [...rxBits.slice(8)];
             }
           } else break;
         } else if (rxState === "READ_BODY") {
+          // Procesa los elementos mientras se cumpla rxBuffer.length >= sps && rxBits.length < 8 + expectedBitsCount.
           while (rxBuffer.length >= sps && rxBits.length < 8 + expectedBitsCount) {
+            // Define el valor de «p0» a partir de goertzelPower.
             const p0 = goertzelPower(rxBuffer, 0, sps, f0, fs);
+            // Define el valor de «p1» a partir de goertzelPower.
             const p1 = goertzelPower(rxBuffer, 0, sps, f1, fs);
+            // Incorpora el dato calculado al conjunto en uso.
             rxBits.push(p1 > p0 ? 1 : 0);
+            // Ejecuta splice con los datos de este paso.
             rxBuffer.splice(0, sps);
           }
+          // Evalúa rxBits.length === 8 + expectedBitsCount para decidir si entra en esta rama.
           if (rxBits.length === 8 + expectedBitsCount) {
+            // Define el valor de «allBytes» a partir de bitsToBytes.
             const allBytes = bitsToBytes(rxBits);
+            // Define el contenido protegido.
             const body = allBytes.slice(0, allBytes.length - 2);
+            // Define el valor de «rxCrc».
             const rxCrc = (allBytes[allBytes.length - 2] << 8) | allBytes[allBytes.length - 1];
+            // Define el valor de «calcCrc» a partir de computeCRC16.
             const calcCrc = computeCRC16(body);
+            // Define el contenido de texto.
             const text = new TextDecoder().decode(body.slice(1));
+            // Ejecuta showReceivedMessage con los datos de este paso.
             showReceivedMessage(text, rxCrc === calcCrc, allBytes.length + 1);
+            // Actualiza el valor de «rxState» para el siguiente paso.
             rxState = "SEARCH";
+            // Actualiza el valor de «rxBits» para el siguiente paso.
             rxBits = [];
+            // Actualiza el valor de «textContent» para el siguiente paso.
             document.getElementById("rx-status").textContent = "ESCUCHANDO";
           } else break;
         }
       }
+      // Evalúa rxBuffer.length > fs * 5 para decidir si entra en esta rama.
       if (rxBuffer.length > fs * 5) rxBuffer.splice(0, rxBuffer.length - fs * 2);
     }
 
+    // Define toggleListening, operación utilizada por el flujo de este módulo.
     async function toggleListening() {
+      // Localiza en la página el control "btn-listen".
       const btn = document.getElementById("btn-listen");
+      // Evalúa isListening para decidir si entra en esta rama.
       if (isListening) {
+        // Actualiza el valor de «isListening» para el siguiente paso.
         isListening = false;
+        // Evalúa scriptNode para decidir si entra en esta rama.
         if (scriptNode) scriptNode.disconnect();
+        // Evalúa micStream para decidir si entra en esta rama.
         if (micStream) micStream.getTracks().forEach(t => t.stop());
+        // Actualiza el valor de «textContent» para el siguiente paso.
         btn.textContent = "Activar Escucha por Micrófono";
+        // Actualiza el valor de «className» para el siguiente paso.
         btn.className = "primary";
+        // Actualiza el valor de «textContent» para el siguiente paso.
         document.getElementById("rx-status").textContent = "INACTIVO";
+        // Devuelve el resultado a quien llamó esta operación.
         return;
       }
 
+      // Ejecuta el paso que puede fallar y prepara su manejo o limpieza.
       try {
+        // Actualiza el valor de «micStream» para el siguiente paso.
         micStream = await navigator.mediaDevices.getUserMedia({
+          // Incluye el contexto Web Audio en este objeto.
           audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
         });
+        // Actualiza el valor de «audioCtx» para el siguiente paso.
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        // Evalúa audioCtx.state === "suspended" para decidir si entra en esta rama.
         if (audioCtx.state === "suspended") await audioCtx.resume();
 
+        // Define el valor de «src» a partir de createMediaStreamSource.
         const src = audioCtx.createMediaStreamSource(micStream);
 
         // Filtro pasa-banda para rechazar ruido ambiental fuera de [f0, f1]
         const { f0, f1 } = getParams();
+        // Define el valor de «center».
         const center = (f0 + f1) / 2;
+        // Define el valor de «bw» a partir de max.
         const bw = Math.max(800, Math.abs(f1 - f0) * 1.8);
+        // Actualiza el valor de «bandpassNode» para el siguiente paso.
         bandpassNode = audioCtx.createBiquadFilter();
+        // Actualiza el valor de «type» para el siguiente paso.
         bandpassNode.type = "bandpass";
+        // Actualiza el valor calculado para el siguiente paso.
         bandpassNode.frequency.value = center;
+        // Actualiza el valor calculado para el siguiente paso.
         bandpassNode.Q.value = center / bw;
 
+        // Actualiza el valor de «analyser» para el siguiente paso.
         analyser = audioCtx.createAnalyser();
+        // Actualiza el valor de «fftSize» para el siguiente paso.
         analyser.fftSize = 512;
+        // Actualiza el valor de «scriptNode» para el siguiente paso.
         scriptNode = audioCtx.createScriptProcessor(2048, 1, 1);
 
+        // Define el valor de «timeData».
         const timeData = new Float32Array(analyser.fftSize);
+        // Define el valor de «freqData».
         const freqData = new Float32Array(analyser.frequencyBinCount);
 
+        // Actualiza el valor de «onaudioprocess» para el siguiente paso.
         scriptNode.onaudioprocess = (e) => {
+          // Ejecuta fill con los datos de este paso.
           e.outputBuffer.getChannelData(0).fill(0);
+          // Interrumpe esta ruta si la condición indica que no debe continuar.
           if (!isListening || role !== "receptor") return;
+          // Ejecuta processRxAudio con los datos de este paso.
           processRxAudio(e.inputBuffer.getChannelData(0), audioCtx.sampleRate);
 
+          // Define el valor de «now».
           const now = performance.now();
+          // Evalúa now - lastDrawTs > 90 para decidir si entra en esta rama.
           if (now - lastDrawTs > 90) {
+            // Actualiza el valor de «lastDrawTs» para el siguiente paso.
             lastDrawTs = now;
+            // Ejecuta getFloatTimeDomainData con los datos de este paso.
             analyser.getFloatTimeDomainData(timeData);
+            // Ejecuta getFloatFrequencyData con los datos de este paso.
             analyser.getFloatFrequencyData(freqData);
+            // Ejecuta drawWave con los datos de este paso.
             drawWave(timeData, MINT);
+            // Ejecuta drawSpectrumBars con los datos de este paso.
             drawSpectrumBars(freqData, audioCtx.sampleRate / 2);
           }
         };
 
+        // Encadena este nodo con el siguiente para que fluya el audio.
         src.connect(bandpassNode);
+        // Encadena este nodo con el siguiente para que fluya el audio.
         bandpassNode.connect(analyser);
+        // Encadena este nodo con el siguiente para que fluya el audio.
         bandpassNode.connect(scriptNode);
+        // Encadena este nodo con el siguiente para que fluya el audio.
         scriptNode.connect(audioCtx.destination);
 
+        // Actualiza el valor de «isListening» para el siguiente paso.
         isListening = true;
+        // Actualiza el valor de «rxBuffer» para el siguiente paso.
         rxBuffer = [];
+        // Actualiza el valor de «rxState» para el siguiente paso.
         rxState = "SEARCH";
+        // Actualiza el valor de «textContent» para el siguiente paso.
         btn.textContent = "Detener Escucha";
+        // Actualiza el valor de «className» para el siguiente paso.
         btn.className = "peach";
+        // Actualiza el valor de «textContent» para el siguiente paso.
         document.getElementById("rx-status").textContent = "ESCUCHANDO";
+        // Ejecuta addLog con los datos de este paso.
         addLog("Micrófono activo con filtro pasa-banda anti-ruido.");
       } catch (err) {
+        // Ejecuta addLog con los datos de este paso.
         addLog("No se pudo abrir el micrófono: " + err.message);
       }
     }
 
+    // Registra la reacción a «click» en el navegador.
     document.getElementById("btn-swap").addEventListener("click", () => {
+      // Evalúa isListening para decidir si entra en esta rama.
       if (isListening) toggleListening();
+      // Actualiza el valor de «role» para el siguiente paso.
       role = role === "emisor" ? "receptor" : "emisor";
+      // Localiza en la página el control "role-badge".
       const badge = document.getElementById("role-badge");
+      // Actualiza el valor de «textContent» para el siguiente paso.
       badge.textContent = role.toUpperCase();
+      // Actualiza el valor de «className» para el siguiente paso.
       badge.className = "role-badge" + (role === "receptor" ? " rx" : "");
+      // Actualiza el valor de «display» para el siguiente paso.
       document.getElementById("tx-panel").style.display = role === "emisor" ? "block" : "none";
+      // Actualiza el valor de «display» para el siguiente paso.
       document.getElementById("rx-panel").style.display = role === "receptor" ? "block" : "none";
+      // Actualiza el valor de «textContent» para el siguiente paso.
       document.getElementById("btn-swap").textContent =
         role === "emisor" ? "⇄ Cambiar a Receptor (Half-Duplex)" : "⇄ Cambiar a Emisor (Half-Duplex)";
+      // Evalúa ws && ws.readyState === WebSocket.OPEN para decidir si entra en esta rama.
       if (ws && ws.readyState === WebSocket.OPEN) {
+        // Ejecuta send con los datos de este paso.
         ws.send(JSON.stringify({ type: "set_role", role }));
       }
+      // Ejecuta addLog con los datos de este paso.
       addLog("Rol cambiado a: " + role.toUpperCase());
     });
 
+    // Registra la reacción a «click» en el navegador.
     document.getElementById("btn-send").addEventListener("click", transmitText);
+    // Registra la reacción a «click» en el navegador.
     document.getElementById("btn-listen").addEventListener("click", toggleListening);
+    // Registra la reacción a «change» en el navegador.
     document.getElementById("band-select").addEventListener("change", updateFreqLabel);
 
+    // Ejecuta updateFreqLabel con los datos de este paso.
     updateFreqLabel();
+    // Ejecuta drawWave con los datos de este paso.
     drawWave([], LAVENDER);
+    // Ejecuta drawSpectrumBars con los datos de este paso.
     drawSpectrumBars([], 24000);
+    // Ejecuta initSilentBridge con los datos de este paso.
     initSilentBridge();
 
+    // Evalúa 'serviceWorker' in navigator para decidir si entra en esta rama.
     if ('serviceWorker' in navigator) {
+      // Registra la reacción a «load» en el navegador.
       window.addEventListener('load', () => navigator.serviceWorker.register('/static/sw.js').catch(() => {}));
     }
   </script>

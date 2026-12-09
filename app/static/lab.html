@@ -1,45 +1,79 @@
 <!DOCTYPE html>
+<!-- Fija el idioma para el navegador y las herramientas de lectura. -->
 <html lang="es">
+<!-- Agrupa los recursos y metadatos de la página. -->
 <head>
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta charset="UTF-8">
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Configura cómo interpreta o presenta la página el navegador. -->
   <meta name="theme-color" content="#241b16">
+  <!-- Establece el nombre de la pestaña. -->
   <title>AstraLabs · Laboratorio</title>
+  <!-- Vincula un recurso del documento. -->
   <link rel="stylesheet" href="/static/chat.css">
+  <!-- Vincula un recurso del documento. -->
   <link rel="stylesheet" href="/static/lab.css">
+  <!-- Carga el código que da comportamiento a la interfaz. -->
   <script src="/static/acoustic.js" defer></script>
+  <!-- Carga el código que da comportamiento a la interfaz. -->
   <script src="/static/acoustic-link.js" defer></script>
+  <!-- Carga el código que da comportamiento a la interfaz. -->
   <script src="/static/lab-demo.js" defer></script>
+  <!-- Carga el código que da comportamiento a la interfaz. -->
   <script src="/static/lab.js" defer></script>
 </head>
+<!-- Contiene la interfaz visible. -->
 <body>
+  <!-- Agrupa esta zona de la interfaz. Aplica el estilo «app lab-app». -->
   <div class="app lab-app">
+    <!-- Agrupa la marca y la navegación. -->
     <header class="topbar">
+      <!-- Navega al destino que se indica en el enlace. -->
       <a class="brand" href="/" aria-label="AstraLabs, inicio">
+        <!-- Contiene un dibujo vectorial capaz de adaptarse a distintos tamaños. -->
         <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <!-- Dibuja el círculo con el centro y radio indicados. -->
           <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width=".8"/>
+          <!-- Dibuja el trazo descrito por estas coordenadas. -->
           <path d="m18 1 4.5 12.5L35 18l-12.5 4.5L18 35l-4.5-12.5L1 18l12.5-4.5Z" stroke="currentColor" stroke-width="1.1"/>
+          <!-- Dibuja el trazo descrito por estas coordenadas. -->
           <path d="m18 11 4 7-4 7-4-7Z" fill="currentColor"/>
         </svg>
+        <!-- Delimita un fragmento dentro de una línea. -->
         <span>AstraLabs</span>
       </a>
+      <!-- Navega al destino que se indica en el enlace. -->
       <a class="chat-link" href="/">Abrir chat <span aria-hidden="true">↗</span></a>
     </header>
+    <!-- Contiene la función principal de la página. -->
     <main>
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «lab-intro». -->
       <div class="lab-intro">
         <h1>Así viaja un mensaje</h1>
       </div>
+      <!-- Agrupa los campos y botones de una misma operación. Usa el identificador «example-form» para encontrar este elemento. -->
       <form class="example-form" id="example-form">
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «example-field». -->
         <div class="example-field">
+          <!-- Asocia el texto visible con su control. -->
           <label for="example-text">Mensaje de ejemplo</label>
+          <!-- Permite editar el valor de entrada. Usa el identificador «example-text» para encontrar este elemento. -->
           <input id="example-text" value="Hola" maxlength="128" autocomplete="off" aria-describedby="example-size lab-status">
         </div>
+        <!-- Delimita un fragmento dentro de una línea. Usa el identificador «example-size» para encontrar este elemento. -->
         <span id="example-size">4 / 64 bytes</span>
+        <!-- Activa la operación indicada en su etiqueta. Usa el identificador «apply-example» para encontrar este elemento. -->
         <button type="submit" id="apply-example">Actualizar ejemplo</button>
       </form>
+      <!-- Presenta este fragmento de la explicación. Usa el identificador «lab-status» para encontrar este elemento. -->
       <p id="lab-status" class="lab-status" role="status" hidden></p>
+      <!-- Agrupa esta zona de la interfaz. Aplica el estilo «lab-layout». -->
       <div class="lab-layout">
+        <!-- Organiza los accesos a otras vistas del recorrido. -->
         <nav class="topic-nav" aria-label="Temas indispensables">
+          <!-- Presenta este fragmento de la explicación. -->
           <p class="nav-caption">El recorrido</p>
           <ol>
             <li><button id="topic-0" type="button" data-step="0" aria-current="step"><span class="topic-number">01</span><span>El sistema<small>1.1 · Componentes</small></span></button></li>
@@ -49,83 +83,143 @@
             <li><button id="topic-4" type="button" data-step="4"><span class="topic-number">05</span><span>La respuesta<small>2.4 · Control de flujo</small></span></button></li>
           </ol>
         </nav>
+        <!-- Agrupa esta zona de la interfaz. Aplica el estilo «lesson». -->
         <div class="lesson">
+          <!-- Agrupa un apartado de la página. Aplica el estilo «lesson-step». -->
           <section class="lesson-step" data-panel="0" aria-labelledby="topic-0">
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="course-ref">1.1 · Componentes de un sistema de comunicación</p>
             <h2>Un equipo envía. Otro recibe.</h2>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="lesson-lead">La app transforma lo que escribes en una señal que otro equipo puede interpretar.</p>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «system-path». -->
             <div class="system-path" aria-label="Recorrido del mensaje">
+              <!-- Agrupa esta zona de la interfaz. -->
               <div><span class="path-label">Emisor</span><strong>Tu equipo</strong><span class="example-message">Hola</span></div>
+              <!-- Delimita un fragmento dentro de una línea. -->
               <span class="path-arrow" aria-hidden="true">→</span>
+              <!-- Agrupa esta zona de la interfaz. Aplica el estilo «path-medium». -->
               <div class="path-medium"><span class="path-label">Medio</span><strong>Aire</strong><span>Ondas de sonido</span></div>
+              <!-- Delimita un fragmento dentro de una línea. -->
               <span class="path-arrow" aria-hidden="true">→</span>
+              <!-- Agrupa esta zona de la interfaz. -->
               <div><span class="path-label">Receptor</span><strong>Otro equipo</strong><span class="example-message">Hola</span></div>
             </div>
             <dl class="definitions">
+              <!-- Agrupa esta zona de la interfaz. -->
               <div><dt>Código</dt><dd>UTF-8 representa el texto con bytes; cada byte contiene ocho bits, ceros y unos.</dd></div>
+              <!-- Agrupa esta zona de la interfaz. -->
               <div><dt>Protocolo</dt><dd>Las reglas para enviar bloques, comprobarlos y confirmar que llegaron.</dd></div>
             </dl>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «speaking-cue». -->
             <div class="speaking-cue"><span>Para explicarlo</span><p>«Tenemos un emisor, un receptor y el aire como medio. Ambos usan el mismo código y las mismas reglas.»</p></div>
           </section>
+          <!-- Agrupa un apartado de la página. Aplica el estilo «lesson-step». -->
           <section class="lesson-step" data-panel="1" aria-labelledby="topic-1" hidden>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="course-ref">2.2 · Medios de transmisión no guiados</p>
             <h2>El sonido cruza el aire</h2>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="lesson-lead">La bocina produce vibraciones. El micrófono del otro equipo las capta.</p>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «air-path». -->
             <div class="air-path">
+              <!-- Agrupa esta zona de la interfaz. -->
               <div><span class="path-label">Sale por</span><strong>La bocina</strong></div>
+              <!-- Agrupa esta zona de la interfaz. Aplica el estilo «air-waves». -->
               <div class="air-waves" aria-hidden="true"><i></i><i></i><i></i></div>
+              <!-- Agrupa esta zona de la interfaz. -->
               <div><span class="path-label">Entra por</span><strong>El micrófono</strong></div>
             </div>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="plain-explanation">Es un medio <strong>no guiado</strong> porque la señal se propaga por el espacio, sin un cable entre los equipos.</p>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="small-note">La distancia, el ruido y la respuesta de las bocinas y micrófonos afectan la recepción. Las frecuencias altas pueden ser perceptibles para algunas personas.</p>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «speaking-cue». -->
             <div class="speaking-cue"><span>Para explicarlo</span><p>«El mensaje viaja como sonido por el aire. La bocina transmite y el micrófono recibe.»</p></div>
           </section>
+          <!-- Agrupa un apartado de la página. Aplica el estilo «lesson-step». -->
           <section class="lesson-step" data-panel="2" aria-labelledby="topic-2" hidden>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="course-ref">3.2 · Técnicas de modulación digital: FSK</p>
             <h2>Dos tonos representan los bits</h2>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="lesson-lead">FSK elige una frecuencia para el 0 y otra para el 1. El receptor distingue los tonos y recupera los bits.</p>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «tone-key». -->
             <div class="tone-key"><span><b>0</b>18.5 kHz</span><span><b>1</b>19.5 kHz</span></div>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «frequency-chart». -->
             <div class="frequency-chart">
+              <!-- Contiene un dibujo vectorial capaz de adaptarse a distintos tamaños. Usa el identificador «tone-chart» para encontrar este elemento. -->
               <svg id="tone-chart" viewBox="0 0 640 150" role="img" aria-label="Frecuencia elegida por los ocho bits del primer byte"></svg>
             </div>
+            <!-- Presenta este fragmento de la explicación. Usa el identificador «first-byte» para encontrar este elemento. -->
             <p id="first-byte" class="bit-caption"></p>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="small-note">kHz significa miles de vibraciones por segundo. El gráfico usa la banda predeterminada y un byte del texto antes de añadir la protección.</p>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «speaking-cue». -->
             <div class="speaking-cue"><span>Para explicarlo</span><p>«El texto se convierte en ceros y unos. Para enviarlos por sonido, cada bit selecciona uno de dos tonos.»</p></div>
           </section>
+          <!-- Agrupa un apartado de la página. Aplica el estilo «lesson-step». -->
           <section class="lesson-step" data-panel="3" aria-labelledby="topic-3" hidden>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="course-ref">2.3 · Detección y corrección de errores</p>
             <h2>Comprobar antes de mostrar</h2>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="lesson-lead"><strong>Hamming</strong> corrige errores pequeños. <strong>CRC-16</strong> añade una comprobación de 16 bits para revisar el bloque después de esa corrección.</p>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «scenario-buttons». -->
             <div class="scenario-buttons" role="group" aria-label="Daño en el bloque">
+              <!-- Activa la operación indicada en su etiqueta. -->
               <button type="button" data-damage="clean" aria-pressed="true">Sin errores</button>
+              <!-- Activa la operación indicada en su etiqueta. -->
               <button type="button" data-damage="light" aria-pressed="false">Un bit alterado</button>
+              <!-- Activa la operación indicada en su etiqueta. -->
               <button type="button" data-damage="heavy" aria-pressed="false">Daño mayor</button>
             </div>
+            <!-- Agrupa esta zona de la interfaz. Usa el identificador «integrity-result» para encontrar este elemento. -->
             <div id="integrity-result" class="integrity-result" role="status">
+              <!-- Delimita un fragmento dentro de una línea. Usa el identificador «integrity-label» para encontrar este elemento. -->
               <span class="result-label" id="integrity-label">Bloque válido</span>
+              <!-- Usa el identificador «integrity-title» para encontrar este elemento. -->
               <h3 id="integrity-title">El bloque llega sin cambios</h3>
+              <!-- Presenta este fragmento de la explicación. Usa el identificador «integrity-detail» para encontrar este elemento. -->
               <p id="integrity-detail"></p>
             </div>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="small-note">Hamming (8,4) usa ocho bits para proteger cuatro de datos y corrige un bit por palabra de código. Si el CRC falla después de corregir, el bloque se descarta.</p>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «speaking-cue». -->
             <div class="speaking-cue"><span>Para explicarlo</span><p>«Añadimos protección para corregir pequeños errores y revisar el resultado. Si el bloque no pasa la comprobación, no mostramos texto dañado.»</p></div>
           </section>
+          <!-- Agrupa un apartado de la página. Aplica el estilo «lesson-step». -->
           <section class="lesson-step" data-panel="4" aria-labelledby="topic-4" hidden>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="course-ref">2.4 · Control de flujo</p>
             <h2>Enviar, esperar y continuar</h2>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="lesson-lead">El mensaje se divide en bloques de hasta 16 bytes. El emisor espera una confirmación, llamada <strong>ACK</strong>, antes de avanzar.</p>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «delivery-controls». -->
             <div class="delivery-controls">
+              <!-- Asocia el texto visible con su control. -->
               <label for="delivery-scenario">Situación</label>
+              <!-- Permite escoger un valor definido por el programa. Usa el identificador «delivery-scenario» para encontrar este elemento. -->
               <select id="delivery-scenario"><option value="clean">Los bloques llegan</option><option value="lost">Se pierde un bloque</option></select>
+              <!-- Activa la operación indicada en su etiqueta. Usa el identificador «run-delivery» para encontrar este elemento. -->
               <button id="run-delivery" type="button">Simular entrega</button>
             </div>
+            <!-- Usa el identificador «delivery-events» para encontrar este elemento. -->
             <ol id="delivery-events" class="delivery-events" aria-label="Intercambio de bloques y confirmaciones"><li class="event-placeholder">Pulsa «Simular entrega» para ver el intercambio.</li></ol>
+            <!-- Presenta este fragmento de la explicación. Usa el identificador «delivery-result» para encontrar este elemento. -->
             <p id="delivery-result" class="delivery-result" role="status"></p>
+            <!-- Presenta este fragmento de la explicación. -->
             <p class="small-note">Este mecanismo se llama parada y espera (Stop-and-Wait). Si falta la respuesta, se repite ese bloque; el chat permite hasta tres intentos.</p>
+            <!-- Agrupa esta zona de la interfaz. Aplica el estilo «speaking-cue». -->
             <div class="speaking-cue"><span>Para explicarlo</span><p>«No enviamos todo de golpe: mandamos un bloque y esperamos su confirmación. Si no llega, repetimos ese bloque.»</p></div>
           </section>
+          <!-- Agrupa esta zona de la interfaz. Aplica el estilo «lesson-navigation». -->
           <div class="lesson-navigation">
+            <!-- Activa la operación indicada en su etiqueta. Usa el identificador «previous-step» para encontrar este elemento. -->
             <button id="previous-step" type="button" disabled>← Anterior</button>
+            <!-- Delimita un fragmento dentro de una línea. Usa el identificador «step-count» para encontrar este elemento. -->
             <span id="step-count" aria-live="polite">1 de 5</span>
+            <!-- Activa la operación indicada en su etiqueta. Usa el identificador «next-step» para encontrar este elemento. -->
             <button id="next-step" type="button">Siguiente →</button>
           </div>
         </div>
